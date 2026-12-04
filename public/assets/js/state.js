@@ -79,7 +79,13 @@ function queueSave(state) {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(copy),
       });
-      if (res.status === 404 || res.status === 405) {
+      // Static host without API, or API without Supabase env.
+      if (res.status === 404 || res.status === 405 || res.status === 503) {
+        persistenceAvailable = false;
+        return;
+      }
+      const type = res.headers.get('content-type') || '';
+      if (!type.includes('application/json')) {
         persistenceAvailable = false;
         return;
       }

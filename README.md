@@ -4,6 +4,8 @@ A concept MVP for the University Living Product Intern assignment. It reads ever
 
 > Not an official University Living product. Sample students and numbers are fictional.
 
+**Live demo:** [https://universitylivingmvp.vercel.app/](https://universitylivingmvp.vercel.app/)
+
 ## Run it
 
 **Option A: no install.** Open `dist/stage-signal-demo.html` in any browser (single-file console).
@@ -25,16 +27,21 @@ Optional persistence: set `SUPABASE_URL` (https project URL) and `SUPABASE_SERVI
 
 ## Deploy on Vercel (static console)
 
-The advisor console runs fully in the browser (rule-based engine bundled). Vercel hosts the built HTML — no Node server / `.env` required for the demo.
+**Production URL:** [https://universitylivingmvp.vercel.app/](https://universitylivingmvp.vercel.app/)
 
-1. Push this repo to GitHub.
-2. [vercel.com/new](https://vercel.com/new) → import the repo.
-3. Framework: **Other**. Build command `npm run build`, output `dist` (already in `vercel.json`).
-4. Deploy. Open the URL — Live / Alerts / Queue / Automation work the same as locally.
+The advisor console runs in the browser; **`/api/state` on Vercel** saves lead state to Supabase (same as local).
 
-Or CLI: `npx vercel` from the project root.
+**Vercel project → Settings → Environment Variables** (Production):
 
-> Webhooks, Supabase persistence and `DEMO_MODE` API need `npm start` (or a Node host). The Vercel deploy is the showcase console.
+| Name | Value |
+|---|---|
+| `SUPABASE_URL` | `https://<project>.supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | service role key (server-only — never expose in the browser) |
+| `DEMO_MODE` | `true` |
+
+Then redeploy (`npx vercel --prod` or push to GitHub). Config: `vercel.json` builds `dist` and keeps `/api/*` as serverless.
+
+> Full webhooks / CRM dry-run still use `npm start` locally. The live site covers the console + Supabase persistence.
 
 ## What the console shows
 

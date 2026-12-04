@@ -3,11 +3,21 @@
  * that opens with a double-click, no server needed. Requires the esbuild dev dependency.
  * Usage: npm install && npm run build
  */
-import { build } from 'esbuild';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
+
+let build;
+try {
+  ({ build } = await import('esbuild'));
+} catch (error) {
+  console.error('esbuild is missing. Run: npm install');
+  console.error(error.message);
+  process.exit(1);
+}
+
+console.log('Bundling advisor console…');
 const sharedAlias = {
   name: 'shared-alias',
   setup(b) {

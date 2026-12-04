@@ -1,6 +1,7 @@
 # Five-minute demo script
 
-Open http://localhost:3000 (`npm start`), or `dist/stage-signal-demo.html` for the offline file.
+Open the live demo: [https://universitylivingmvp.vercel.app/](https://universitylivingmvp.vercel.app/)  
+(Local: `npm start` → http://localhost:3000, or open `dist/stage-signal-demo.html`.)
 
 Keep `DEMO_MODE=true` and `AI_PROVIDER=rules` unless you have an Anthropic key.
 
