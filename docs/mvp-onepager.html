@@ -130,17 +130,26 @@
     }
     .run {
       margin-top: 8px;
-      font-size: 8.25pt;
+      font-size: 8.5pt;
       color: #6f6d7b;
       text-align: center;
+      line-height: 1.55;
     }
-    .run code {
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: 8pt;
-      background: #f3f2fb;
-      padding: 1px 5px;
-      border-radius: 3px;
+    .run a {
       color: #403b9b;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .run a.live {
+      display: inline-block;
+      background: #f3f2fb;
+      border: 1px solid #b8b3e0;
+      color: #282463;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-decoration: none;
     }
     .spacer { flex: 1; min-height: 8px; }
     footer {
@@ -246,7 +255,7 @@
       <article><strong>Advisor queue</strong><span>Intent vs arrival ranking</span></article>
       <article><strong>Automation</strong><span>Capture → Act rules map</span></article>
     </div>
-    <p class="run">Live <a href="https://architjoke.github.io/University-Living-MVP/">architjoke.github.io/University-Living-MVP</a> · Local <code>npm start</code> · Tests <code>npm test</code></p>
+    <p class="run">Live <a class="live" href="https://architjoke.github.io/University-Living-MVP/">architjoke.github.io/University-Living-MVP</a> · Repo <a href="https://github.com/architjoke/University-Living-MVP">github.com/architjoke/University-Living-MVP</a></p>
   </section>
 
   <div class="spacer" aria-hidden="true"></div>
