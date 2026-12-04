@@ -1,7 +1,30 @@
+# Dependencies
 node_modules/
+
+# Secrets — never push real keys (keep .env.example)
 .env
 .env.*
 !.env.example
-.DS_Store
+
+# Logs & test output
 *.log
+npm-debug.log*
 coverage/
+.nyc_output/
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors / local tooling
+.idea/
+.vscode/
+*.swp
+*~
+.cache/
+tmp/
+temp/
+
+# Optional local overrides
+*.local
