@@ -4,7 +4,9 @@ A concept MVP for the University Living Product Intern assignment. It reads ever
 
 > Not an official University Living product. Sample students and numbers are fictional.
 
-**Live demo (GitHub Pages):** [https://architjoke.github.io/University-Living-MVP/](https://architjoke.github.io/University-Living-MVP/)
+> **Live** — [architjoke.github.io/University-Living-MVP](https://architjoke.github.io/University-Living-MVP/)  
+> **Local** — `npm start`  
+> **Tests** — `npm test`
 
 ## Run it
 
