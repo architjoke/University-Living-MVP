@@ -14,8 +14,7 @@
     "simulate": "node --env-file=.env scripts/simulate.js",
     "check": "node scripts/check-env.js",
     "build": "node scripts/build-standalone.js",
-    "vercel-build": "npm run build",
-    "postinstall": "node node_modules/esbuild/install.js"
+    "vercel-build": "npm run build"
   },
   "license": "UNLICENSED",
   "dependencies": {
