@@ -1,13 +1,13 @@
 /**
  * Vercel serverless: GET/PUT /api/state → Supabase.
- * Self-contained (no app config import) so cold starts stay reliable.
- * Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (server-only).
+ * CommonJS for reliable @vercel/node builds.
+ * Env (Vercel project): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  */
 
 function supabaseEnv() {
-  const url = process.env.SUPABASE_URL?.trim();
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!url?.startsWith('https://') || !serviceRoleKey) return null;
+  const url = (process.env.SUPABASE_URL || '').trim();
+  const serviceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!url.startsWith('https://') || !serviceRoleKey) return null;
   return { url: url.replace(/\/$/, ''), serviceRoleKey };
 }
 
@@ -24,7 +24,9 @@ async function rest(cfg, path, { method = 'GET', body, prefer } = {}) {
     body: body == null ? undefined : JSON.stringify(body),
   });
   const text = await res.text();
-  if (!res.ok) throw new Error(`Supabase ${method} ${path.split('?')[0]} (${res.status}): ${text.slice(0, 280)}`);
+  if (!res.ok) {
+    throw new Error(`Supabase ${method} ${path.split('?')[0]} (${res.status}): ${text.slice(0, 280)}`);
+  }
   return text ? JSON.parse(text) : null;
 }
 
@@ -73,7 +75,7 @@ function readBody(req) {
   return JSON.parse(String(req.body));
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   cors(res);
   if (req.method === 'OPTIONS') {
     res.statusCode = 204;
@@ -95,7 +97,7 @@ export default async function handler(req, res) {
         cfg,
         'leads?select=engine_state&engine_state=not.is.null&order=updated_at.desc',
       );
-      const states = (rows ?? []).map((row) => row.engine_state).filter((s) => s?.profile?.id);
+      const states = (rows || []).map((row) => row.engine_state).filter((s) => s && s.profile && s.profile.id);
       res.statusCode = 200;
       res.setHeader('content-type', 'application/json; charset=utf-8');
       res.end(JSON.stringify(states));
@@ -104,7 +106,7 @@ export default async function handler(req, res) {
 
     if (req.method === 'PUT') {
       const state = readBody(req);
-      if (!state?.profile?.id) {
+      if (!state || !state.profile || !state.profile.id) {
         res.statusCode = 400;
         res.setHeader('content-type', 'application/json; charset=utf-8');
         res.end(JSON.stringify({ error: 'profile.id is required' }));
@@ -128,6 +130,6 @@ export default async function handler(req, res) {
     console.error('api/state failed', error);
     res.statusCode = 500;
     res.setHeader('content-type', 'application/json; charset=utf-8');
-    res.end(JSON.stringify({ error: error.message || 'Internal error' }));
+    res.end(JSON.stringify({ error: (error && error.message) || 'Internal error' }));
   }
-}
+};

@@ -1,21 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "version": 2,
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "@vercel/static-build",
-      "config": { "distDir": "dist" }
-    },
-    {
-      "src": "api/state.js",
-      "use": "@vercel/node",
-      "config": { "includeFiles": ["src/**"] }
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "functions": {
+    "api/state.js": {
+      "memory": 256,
+      "maxDuration": 15
     }
-  ],
-  "routes": [
-    { "src": "/api/state", "dest": "/api/state.js" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+  }
 }
