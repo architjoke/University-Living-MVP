@@ -1,14 +1,64 @@
 /**
- * Vercel serverless: GET/PUT /api/state → Supabase (same contract as the Node server).
- * Set SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY in the Vercel project env (server-only).
+ * Vercel serverless: GET/PUT /api/state → Supabase.
+ * Self-contained (no app config import) so cold starts stay reliable.
+ * Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (server-only).
  */
-import { createSupabaseRest, SupabaseStore } from '../src/services/store/supabaseStore.js';
 
 function supabaseEnv() {
   const url = process.env.SUPABASE_URL?.trim();
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url?.startsWith('https://') || !serviceRoleKey) return null;
-  return { url, serviceRoleKey };
+  return { url: url.replace(/\/$/, ''), serviceRoleKey };
+}
+
+async function rest(cfg, path, { method = 'GET', body, prefer } = {}) {
+  const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+    method,
+    headers: {
+      apikey: cfg.serviceRoleKey,
+      authorization: `Bearer ${cfg.serviceRoleKey}`,
+      accept: 'application/json',
+      ...(body != null ? { 'content-type': 'application/json' } : {}),
+      ...(prefer ? { prefer } : {}),
+    },
+    body: body == null ? undefined : JSON.stringify(body),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Supabase ${method} ${path.split('?')[0]} (${res.status}): ${text.slice(0, 280)}`);
+  return text ? JSON.parse(text) : null;
+}
+
+function leadRow(state) {
+  const p = state.profile;
+  const nowIso = new Date().toISOString();
+  const iso = (ms) => (Number.isFinite(ms) ? new Date(ms).toISOString() : null);
+  return {
+    id: p.id,
+    phone_e164: p.phone || null,
+    name: p.name ?? null,
+    owner: p.owner || 'Unassigned',
+    counsellor: p.counsellor ?? null,
+    university: p.university ?? null,
+    course: p.course ?? null,
+    city: p.city ?? null,
+    intake: p.intake ?? null,
+    source: p.source ?? null,
+    budget_gbp_week: p.budget ?? null,
+    room: p.room ?? null,
+    move_in: typeof p.moveIn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.moveIn) ? p.moveIn : null,
+    stage: p.stage ?? null,
+    stage_confidence: p.stageConfidence ?? null,
+    decision_maker: p.decisionMaker || 'Student',
+    parent_in_chat: Boolean(p.parentInChat),
+    language: p.language || 'English',
+    opted_out: Boolean(p.optedOut),
+    consent_at: iso(p.createdAt),
+    last_wa_inbound: iso(p.lastWhatsAppInbound),
+    first_wa_inbound: iso(p.firstWhatsAppInbound),
+    created_at: iso(p.createdAt) ?? nowIso,
+    updated_at: nowIso,
+    engine_state: state,
+  };
 }
 
 function cors(res) {
@@ -41,8 +91,8 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const rest = createSupabaseRest(cfg);
-      const rows = await rest.request(
+      const rows = await rest(
+        cfg,
         'leads?select=engine_state&engine_state=not.is.null&order=updated_at.desc',
       );
       const states = (rows ?? []).map((row) => row.engine_state).filter((s) => s?.profile?.id);
@@ -60,8 +110,11 @@ export default async function handler(req, res) {
         res.end(JSON.stringify({ error: 'profile.id is required' }));
         return;
       }
-      const store = new SupabaseStore(cfg);
-      await store.saveLead(state);
+      await rest(cfg, 'leads', {
+        method: 'POST',
+        prefer: 'return=minimal,resolution=merge-duplicates',
+        body: leadRow(state),
+      });
       res.statusCode = 200;
       res.setHeader('content-type', 'application/json; charset=utf-8');
       res.end(JSON.stringify({ id: state.profile.id }));
