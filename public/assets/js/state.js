@@ -65,21 +65,35 @@ function progress(scenario, state) {
   return { idx, custom };
 }
 
+/** True when a real backend answered; static hosts (e.g. Vercel) have no /api/state. */
+let persistenceAvailable = null;
+
 function queueSave(state) {
+  if (persistenceAvailable === false) return;
   const copy = structuredClone(state);
   copy.source = 'console';
   saveQueue = saveQueue.then(async () => {
-    const res = await fetch('/api/state', {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(copy),
-    });
-    if (!res.ok) {
-      let detail = `Could not save (${res.status})`;
-      try { detail = (await res.json()).error ?? detail; } catch { /* keep the status */ }
-      toast({ title: 'Not saved to Supabase', detail });
+    try {
+      const res = await fetch('/api/state', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(copy),
+      });
+      if (res.status === 404 || res.status === 405) {
+        persistenceAvailable = false;
+        return;
+      }
+      if (!res.ok) {
+        let detail = `Could not save (${res.status})`;
+        try { detail = (await res.json()).error ?? detail; } catch { /* keep the status */ }
+        toast({ title: 'Not saved to Supabase', detail });
+        return;
+      }
+      persistenceAvailable = true;
+    } catch {
+      persistenceAvailable = false;
     }
-  }).catch((error) => toast({ title: 'Not saved to Supabase', detail: error.message }));
+  });
 }
 
 function saveCurrent() {

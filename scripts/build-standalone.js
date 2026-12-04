@@ -31,4 +31,6 @@ html = html
 
 await mkdir(path.join(root, 'dist'), { recursive: true });
 await writeFile(path.join(root, 'dist/stage-signal-demo.html'), html);
-console.log(`dist/stage-signal-demo.html written (${(html.length / 1024).toFixed(0)} KB)`);
+// Vercel / static hosts expect index.html at the output root.
+await writeFile(path.join(root, 'dist/index.html'), html);
+console.log(`dist/index.html + stage-signal-demo.html written (${(html.length / 1024).toFixed(0)} KB)`);

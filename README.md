@@ -23,6 +23,19 @@ Optional Claude understanding: set `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KE
 
 Optional persistence: set `SUPABASE_URL` (https project URL) and `SUPABASE_SERVICE_ROLE_KEY`. Console state and webhooks then persist via PostgREST (`db/schema.sql`).
 
+## Deploy on Vercel (static console)
+
+The advisor console runs fully in the browser (rule-based engine bundled). Vercel hosts the built HTML — no Node server / `.env` required for the demo.
+
+1. Push this repo to GitHub.
+2. [vercel.com/new](https://vercel.com/new) → import the repo.
+3. Framework: **Other**. Build command `npm run build`, output `dist` (already in `vercel.json`).
+4. Deploy. Open the URL — Live / Alerts / Queue / Automation work the same as locally.
+
+Or CLI: `npx vercel` from the project root.
+
+> Webhooks, Supabase persistence and `DEMO_MODE` API need `npm start` (or a Node host). The Vercel deploy is the showcase console.
+
 ## What the console shows
 
 | Tab | Purpose |
