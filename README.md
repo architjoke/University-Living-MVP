@@ -4,7 +4,7 @@ A concept MVP for the University Living Product Intern assignment. It reads ever
 
 > Not an official University Living product. Sample students and numbers are fictional.
 
-**Live demo:** [https://universitylivingmvp.vercel.app/](https://universitylivingmvp.vercel.app/)
+**Live demo (GitHub Pages):** [https://architjoke.github.io/University-Living-MVP/](https://architjoke.github.io/University-Living-MVP/)
 
 ## Run it
 
@@ -18,30 +18,26 @@ npm start                   # http://localhost:3000
 npm test                    # 17 tests: engine + every scenario step
 npm run simulate            # second terminal: POST all scenario events
 npm run check               # compare .env with .env.example
-npm install && npm run build   # rebuild dist/stage-signal-demo.html
+npm install && npm run build   # rebuild dist/index.html
 ```
 
 Optional Claude understanding: set `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. On failure or timeout the app falls back to the built-in rule reader.
 
-Optional persistence: set `SUPABASE_URL` (https project URL) and `SUPABASE_SERVICE_ROLE_KEY`. Console state and webhooks then persist via PostgREST (`db/schema.sql`).
+Optional persistence (local Node): `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`. Browser / Pages: also set `SUPABASE_ANON_KEY` and run `db/console-rls.sql`.
 
-## Deploy on Vercel (static console)
+## Deploy on GitHub Pages (recommended)
 
-**Production URL:** [https://universitylivingmvp.vercel.app/](https://universitylivingmvp.vercel.app/)
+Static console hosted from `dist/`. Workflow: `.github/workflows/pages.yml` builds on every push to `main`.
 
-The advisor console runs in the browser; **`/api/state` on Vercel** saves lead state to Supabase (same as local).
+1. **Supabase → SQL Editor:** run `db/console-rls.sql` once.
+2. **GitHub repo → Settings → Secrets and variables → Actions** add:
+   - `SUPABASE_URL` — `https://<project>.supabase.co`
+   - `SUPABASE_ANON_KEY` — anon `public` key (not service_role)
+3. **Settings → Pages → Build and deployment:** Source = **GitHub Actions**.
+4. Push to `main`. After the workflow is green, open  
+   `https://architjoke.github.io/University-Living-MVP/`
 
-**Vercel project → Settings → Environment Variables** (Production):
-
-| Name | Value |
-|---|---|
-| `SUPABASE_URL` | `https://<project>.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | service role key (server-only — never expose in the browser) |
-| `DEMO_MODE` | `true` |
-
-Then redeploy (`npx vercel --prod` or push to GitHub). Config: `vercel.json` builds `dist` and keeps `/api/*` as serverless.
-
-> Full webhooks / CRM dry-run still use `npm start` locally. The live site covers the console + Supabase persistence.
+Never put `SUPABASE_SERVICE_ROLE_KEY` in Pages / browser config.
 
 ## What the console shows
 

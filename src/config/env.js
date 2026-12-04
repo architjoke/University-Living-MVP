@@ -61,7 +61,7 @@ function load(env = process.env) {
   if (!config.demoMode && (!config.whatsapp.accessToken || !config.whatsapp.phoneNumberId)) {
     problems.push('WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID are required when DEMO_MODE=false');
   }
-  // Live demo / Vercel with DEMO_MODE can run without an ingest key; real production should set one.
+  // Demo mode can run without an ingest key; real production (DEMO_MODE=false) should set one.
   if (config.nodeEnv === 'production' && !config.demoMode && !config.apiKey) {
     problems.push('INGEST_API_KEY is required in production when DEMO_MODE=false');
   }

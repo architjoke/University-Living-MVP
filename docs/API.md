@@ -81,7 +81,11 @@ Emitted by the CRM integration (logged / dry-run when `DEMO_MODE=true`):
 
 ## Persistence
 
+These routes exist on the **local Node server** (`npm start`). The GitHub Pages demo does not expose them; it saves via Supabase **anon** REST from the browser (see `public/assets/js/persist.js`).
+
 | Config | Behaviour |
 |---|---|
 | Default | In-memory store; demo seed when `DEMO_MODE=true` |
-| `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` | `SupabaseStore` via PostgREST; apply `db/schema.sql` first |
+| `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` | Server `SupabaseStore` via PostgREST; apply `db/schema.sql` first |
+| `SUPABASE_URL` + `SUPABASE_ANON_KEY` | Browser / Pages persistence; apply `db/console-rls.sql` once |
+| `SUPABASE_URL` | Must be `https://<ref>.supabase.co` — not the Postgres pooler URI |

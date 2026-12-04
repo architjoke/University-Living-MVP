@@ -1,9 +1,10 @@
 # Five-minute demo script
 
-Open the live demo: [https://universitylivingmvp.vercel.app/](https://universitylivingmvp.vercel.app/)  
-(Local: `npm start` → http://localhost:3000, or open `dist/stage-signal-demo.html`.)
+Open the live demo (GitHub Pages): [https://architjoke.github.io/University-Living-MVP/](https://architjoke.github.io/University-Living-MVP/)  
 
-Keep `DEMO_MODE=true` and `AI_PROVIDER=rules` unless you have an Anthropic key.
+Local: `npm start` → http://localhost:3000, or open `dist/stage-signal-demo.html`.
+
+Keep `DEMO_MODE=true` and `AI_PROVIDER=rules` unless you have an Anthropic key. Pages persistence needs `SUPABASE_URL` + `SUPABASE_ANON_KEY` (Actions secrets) and `db/console-rls.sql` applied once.
 
 ## Walkthrough
 

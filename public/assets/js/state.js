@@ -8,6 +8,7 @@ import {
 } from '/shared/engine/index.js';
 import { SCENARIOS } from '/shared/data/scenarios.js';
 import { toast } from './ui.js';
+import { loadStates, saveState as persistState } from './persist.js';
 
 /** Each scenario opens mid-journey so the first screen shows a working state. */
 const START_AT = { 'lead-riya': 6, 'lead-arjun': 4, 'lead-sneha': 3 };
@@ -65,7 +66,7 @@ function progress(scenario, state) {
   return { idx, custom };
 }
 
-/** True when a real backend answered; static hosts (e.g. Vercel) have no /api/state. */
+/** False once we know neither /api/state nor client Supabase is available. */
 let persistenceAvailable = null;
 
 function queueSave(state) {
@@ -73,32 +74,16 @@ function queueSave(state) {
   const copy = structuredClone(state);
   copy.source = 'console';
   saveQueue = saveQueue.then(async () => {
-    try {
-      const res = await fetch('/api/state', {
-        method: 'PUT',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(copy),
-      });
-      // Static host without API, or API without Supabase env.
-      if (res.status === 404 || res.status === 405 || res.status === 503) {
-        persistenceAvailable = false;
-        return;
-      }
-      const type = res.headers.get('content-type') || '';
-      if (!type.includes('application/json')) {
-        persistenceAvailable = false;
-        return;
-      }
-      if (!res.ok) {
-        let detail = `Could not save (${res.status})`;
-        try { detail = (await res.json()).error ?? detail; } catch { /* keep the status */ }
-        toast({ title: 'Not saved to Supabase', detail });
-        return;
-      }
+    const result = await persistState(copy);
+    if (result.ok) {
       persistenceAvailable = true;
-    } catch {
-      persistenceAvailable = false;
+      return;
     }
+    if (result.soft) {
+      persistenceAvailable = false;
+      return;
+    }
+    toast({ title: 'Not saved to Supabase', detail: result.detail || 'Save failed' });
   });
 }
 
@@ -108,14 +93,7 @@ function saveCurrent() {
 }
 
 async function loadSaved() {
-  try {
-    const res = await fetch('/api/state');
-    if (!res.ok) return [];
-    const body = await res.json();
-    return Array.isArray(body) ? body : [];
-  } catch {
-    return [];
-  }
+  return loadStates();
 }
 
 export async function init() {

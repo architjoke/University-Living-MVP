@@ -34,6 +34,8 @@ It **reads** webhooks and **writes back** custom fields, tags and tasks. Nothing
 | `src/services/leadService.js` | Application layer: ingest, tick, queue, alarms |
 | `src/server/` | Zero-dependency HTTP server: routes, static files, security headers |
 | `public/` | Advisor console (ES modules; imports shared engine from `/shared`) |
+| `dist/` | Single-file static build for GitHub Pages (`npm run build`) |
+| `.github/workflows/pages.yml` | Builds `dist/` and deploys to GitHub Pages |
 | `tests/` | `node:test` suites; every scenario step is asserted |
 
 ## Advisor console (UI)
@@ -47,7 +49,14 @@ Top navigation: **Live intent** · **Alerts** · **Advisor queue** · **Automati
 3. **Work row** — Signals | AI understanding (shared card, page scroll)  
 4. **Insight row** — dimensions, facts, blockers / buying signals, reasons / follow-ups  
 
-Console run state can persist with `GET` / `PUT /api/state` when a store is configured.
+**Hosting:** live demo on GitHub Pages (`dist/index.html`). Local full stack: `npm start`.
+
+**Persistence:**
+
+| Host | How state is saved |
+|---|---|
+| GitHub Pages / static `dist/` | Browser → Supabase REST with **anon** key (`window.__SS_CONFIG__` inlined at build). Run `db/console-rls.sql` once. |
+| Local Node (`npm start`) | Console → `GET`/`PUT /api/state` → `SupabaseStore` with **service role** when configured |
 
 ## Processing order (every event)
 
@@ -76,7 +85,8 @@ A clock tick (`POST /api/jobs/tick`, every minute from n8n) re-scores for time d
 
 | MVP | Production |
 |---|---|
-| Memory store (default) | Supabase / Postgres (`db/schema.sql`); CRM stays system of record |
+| GitHub Pages static console + optional Supabase | Same console; CRM stays system of record |
+| Memory store / Supabase (`db/schema.sql`) | Supabase with service role on a Node host for webhooks |
 | Rule-based extraction by default | `AI_PROVIDER=anthropic`, rules as fallback |
 | Sample call transcripts | Transcripts from voice agent, or speech-to-text |
 | Dry-run WhatsApp and CRM | `DEMO_MODE=false` with real credentials |
