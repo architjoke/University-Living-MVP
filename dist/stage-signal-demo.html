@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#403b9b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23282463%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M8%2010h12l-2.5%204H8z%22%20fill%3D%22%23ff3520%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M8%2015h10l-2.5%204H8z%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M8%2020h8l-2.5%204H8z%22%20fill%3D%22%238b85d9%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+  <title>Stage Signal · University Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+/* Stage Signal · clean University Living console
+   Indigo #403B9B · coral #FF3520 · white surfaces · airy spacing */
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --ink: #1a1a2e;
+  --muted: #6f6d7b;
+  --line: #eceaf2;
+  --line-strong: #ddd9ea;
+  --navy: #282463;
+  --primary: #403b9b;
+  --primary-soft: #f3f2fb;
+  --coral: #ff3520;
+  --coral-soft: #fff2ef;
+  --warm: #b86a00;
+  --warm-soft: #fff7eb;
+  --good: #1a7a45;
+  --good-soft: #eaf7ef;
+  --low: #8a8796;
+  --wa: #1fa855;
+  --violet: #5b43bb;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(26 26 46 / 4%), 0 8px 24px rgb(26 26 46 / 4%);
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+  --dur-slow: 420ms;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 40% at 12% -10%, rgb(64 59 155 / 7%), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 100% 0%, rgb(255 53 32 / 5%), transparent 50%),
+    var(--bg);
+  color: var(--ink);
+  font: 14.5px/1.5 var(--font);
+}
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.02em; color: var(--navy); }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--primary); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Top bar · UL-like white nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--navy);
+  margin-right: 0.5rem;
+}
+.brand__mark {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: var(--navy);
+  display: grid;
+  place-content: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.3rem;
+  flex: none;
+}
+.brand__mark i {
+  display: block;
+  height: 0.22rem;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+.brand__mark i:nth-child(1) { width: 1rem; background: var(--coral); }
+.brand__mark i:nth-child(2) { width: 0.85rem; background: #fff; }
+.brand__mark i:nth-child(3) { width: 0.7rem; background: #a8a3e0; }
+.brand__text { display: grid; gap: 0; }
+.brand__name { font-weight: 800; font-size: 1rem; letter-spacing: -0.03em; }
+.brand__tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-right: auto;
+  flex-wrap: wrap;
+}
+.nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.nav a:hover { color: var(--navy); background: var(--primary-soft); }
+.nav a:active { transform: scale(0.98); }
+.nav a.is-active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: 700;
+}
+.nav a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.95rem;
+  right: 0.95rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--primary);
+  animation: underlineIn var(--dur) var(--ease) both;
+}
+.badge {
+  background: var(--coral);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  padding: 0 0.4rem;
+  line-height: 1.15rem;
+  font-weight: 800;
+}
+
+.advisor {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+}
+.avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.advisor__meta { display: grid; line-height: 1.15; }
+.advisor__name { font-weight: 700; font-size: 0.85rem; color: var(--navy); }
+.advisor__role { font-size: 0.7rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .brand__tag, .advisor__meta { display: none; }
+  .topbar__inner { padding: 0.75rem 1rem; gap: 0.75rem; }
+  .advisor { border: 0; padding: 0; }
+}
+
+.app {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2.5rem;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.app.view-leave {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.loading { color: var(--muted); }
+.foot {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Page header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+.page-header h1 { font-size: 1.55rem; font-weight: 800; }
+.page-header__desc {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  max-width: 36rem;
+  font-size: 0.925rem;
+}
+.page-header__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* Primitives */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.card:hover {
+  border-color: var(--line-strong);
+}
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem 0.65rem;
+}
+.card__title { font-size: 0.95rem; font-weight: 750; color: var(--navy); }
+.card__body { padding: 0 1.1rem 1.1rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.8125rem; }
+
+.btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.9rem;
+  min-height: 2.35rem;
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--ink);
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+.btn:hover { background: var(--primary-soft); border-color: color-mix(in srgb, var(--primary) 30%, var(--line)); color: var(--primary); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible,
+.nav a:focus-visible,
+.lead-tab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 50%, transparent);
+  outline-offset: 2px;
+}
+.btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: #35308a;
+  border-color: #35308a;
+  color: #fff;
+}
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+.btn--sm { min-height: 2rem; padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.g-High { background: var(--coral-soft); color: var(--coral); }
+.g-Medium { background: var(--warm-soft); color: var(--warm); }
+.g-Potential { background: var(--primary-soft); color: var(--primary); }
+.g-Low { background: #f1f0f4; color: var(--low); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+  background: var(--surface);
+}
+.chip--open { border-color: #ffc9c1; color: var(--coral); background: var(--coral-soft); }
+.chip--answered { border-color: #f0d7a8; color: var(--warm); background: var(--warm-soft); }
+.chip--resolved { border-color: #bfe5cd; color: var(--good); background: var(--good-soft); text-decoration: line-through; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.ch {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 750;
+  border-radius: 0.3rem;
+  padding: 0.08rem 0.4rem;
+  color: #fff;
+}
+.ch-whatsapp { background: var(--wa); }
+.ch-call { background: var(--violet); }
+.ch-web { background: var(--primary); }
+.ch-crm { background: #c0621e; }
+.ch-system { background: #7a788c; }
+
+.empty { padding: 2rem 1rem; text-align: center; color: var(--muted); }
+.sample-note { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.warn { color: var(--warm); }
+
+.filters, .seg {
+  display: inline-flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.filters button, .seg button {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  min-height: 2rem;
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.filters button:hover, .seg button:hover { color: var(--navy); }
+.filters button.is-active,
+.seg button.is-active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Live · student strip */
+.band {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.65rem;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 80%) inset;
+}
+.lead-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.lead-tab {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.15rem;
+  transition:
+    border-color var(--dur) var(--ease),
+    background var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+.lead-tab:hover { border-color: var(--line-strong); background: var(--surface); transform: translateY(-1px); }
+.lead-tab.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 1px var(--primary), 0 8px 20px rgb(64 59 155 / 8%);
+}
+.lead-tab__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 750;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+.lead-tab__persona { font-size: 0.75rem; color: var(--muted); }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.15rem;
+  border-top: 1px solid var(--line);
+}
+.clock {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.clock__now { font-weight: 750; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .lead-tabs { grid-template-columns: 1fr; }
+  .clock { margin-left: 0; width: 100%; }
+}
+
+/* Live showcase wireframe — page scrolls as one composition */
+.result-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1.35fr) minmax(0, 1.15fr);
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.result-hero__who {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+}
+.result-hero__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.result-hero__score {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+.result-hero__rule {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+  max-width: 9rem;
+}
+.result-hero__stage { min-width: 0; }
+.result-hero__nba { margin: 0; }
+.track--hero {
+  margin-top: 0.15rem;
+}
+@media (max-width: 1100px) {
+  .result-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "who score"
+      "stage stage"
+      "nba nba";
+  }
+  .result-hero__who { grid-area: who; }
+  .result-hero__score { grid-area: score; }
+  .result-hero__stage { grid-area: stage; }
+  .result-hero__nba { grid-area: nba; }
+}
+
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 1.15rem;
+  overflow: hidden;
+}
+.work-block {
+  padding: 1.1rem 1.2rem 1.25rem;
+  min-width: 0;
+}
+.work-block + .work-block {
+  border-left: 1px solid var(--line);
+  background: linear-gradient(180deg, #fcfcfd 0%, var(--surface) 40%);
+}
+.work-block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.work-block__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--navy);
+}
+@media (max-width: 900px) {
+  .work-row { grid-template-columns: minmax(0, 1fr); }
+  .work-block + .work-block {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+.result-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.05rem;
+}
+@media (max-width: 1100px) {
+  .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .result-grid { grid-template-columns: minmax(0, 1fr); }
+  .app { padding: 1rem 1rem 1.5rem; }
+}
+
+.stream {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.ev {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.7rem;
+  cursor: pointer;
+  background: var(--bg);
+  display: grid;
+  gap: 0.3rem;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.ev:hover { background: var(--surface); border-color: var(--line-strong); }
+.ev.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  animation: pulseSoft 0.5s var(--ease);
+}
+.ev__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.ev__text { font-size: 0.85rem; color: var(--ink); }
+.ev--next { border-style: dashed; cursor: default; background: transparent; }
+.ev--next .ev__text { color: var(--muted); }
+
+.try {
+  border-top: 1px solid var(--line);
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.try textarea {
+  width: 100%;
+  min-height: 4.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.925rem;
+  resize: vertical;
+  background: var(--bg);
+}
+.try textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgb(64 59 155 / 12%);
+}
+.try select {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.55rem;
+  min-height: 2.35rem;
+  background: var(--surface);
+}
+.try__row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.try__row select { flex: 1 1 10rem; }
+
+.quote {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.925rem;
+}
+.kv { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.85rem; }
+.kv th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 650;
+  padding: 0.45rem 0.5rem 0.45rem 0;
+  width: 7rem;
+  vertical-align: top;
+}
+.kv td { padding: 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.kv tr:last-child td { border-bottom: 0; }
+.conf { font-size: 0.7rem; color: var(--muted); }
+.ev-quote { display: block; font-size: 0.75rem; color: var(--muted); font-style: italic; margin-top: 0.15rem; }
+.delta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.delta__num { font-size: 1.35rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.understand-warn { margin: 0.85rem 0 0; }
+.auto-block {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.auto { list-style: none; margin: 0.45rem 0 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.85rem; }
+.auto li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  color: var(--ink);
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.auto li::before {
+  content: '';
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.auto li.k-alert::before,
+.auto li.k-alarm_created::before { background: var(--coral); }
+.auto li.k-alarm_closed::before { background: var(--good); }
+pre {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  overflow-x: auto;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+/* Profile */
+.prof { overflow: hidden; }
+.prof__head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+.prof__who { min-width: 0; }
+.prof__avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex: none;
+}
+.prof__name { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+.prof__sub { font-size: 0.78rem; color: var(--muted); }
+.prof__sec { padding: 0.85rem 1.05rem; border-bottom: 1px solid var(--line); }
+.prof__sec:last-child { border-bottom: 0; }
+.prof__sec--nba { padding-bottom: 1rem; }
+.prof__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.prof__label--spaced { margin-top: 0.75rem; }
+.prof__stage-note { margin: 0.55rem 0 0; }
+.score {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+}
+.score__body .chips { margin-bottom: 0.55rem; }
+.score__num {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--navy);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  text-align: center;
+  min-width: 5rem;
+}
+.score__num small {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-weight: 650;
+  margin-top: 0.2rem;
+}
+.score--High .score__num {
+  background: var(--coral-soft);
+  color: var(--coral);
+  border-color: #ffd2cb;
+}
+.bars { display: grid; gap: 0.35rem; }
+.bar {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) 1.7rem;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.78rem;
+}
+.bar__track {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: #eceaf4;
+  overflow: hidden;
+}
+.bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width var(--dur-slow) var(--ease);
+  transform-origin: left center;
+}
+.bar__val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--muted); }
+.rule { margin-top: 0.4rem; font-size: 0.75rem; color: var(--muted); }
+.track {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+.track__step {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  text-align: center;
+  font-size: 0.62rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.track__dot {
+  width: 100%;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: #eceaf4;
+}
+.track__step.done .track__dot { background: var(--primary); }
+.track__step.now { color: var(--navy); font-weight: 750; }
+.track__step.now .track__dot { background: var(--coral); }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.85rem;
+  font-size: 0.85rem;
+}
+.facts dt { color: var(--muted); font-size: 0.72rem; }
+.facts dd { margin: 0; font-weight: 650; }
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.85rem; }
+.reasons li { display: flex; gap: 0.45rem; }
+.reasons .s {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+.reasons .s-plus { background: var(--good-soft); color: var(--good); }
+.reasons .s-minus { background: var(--coral-soft); color: var(--coral); }
+.nba {
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line));
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.9rem;
+  background: var(--primary-soft);
+  display: grid;
+  gap: 0.3rem;
+}
+.nba .prof__label { margin: 0; }
+.nba__title { font-weight: 800; font-size: 1rem; color: var(--navy); }
+.nba__detail { font-size: 0.85rem; color: var(--ink); line-height: 1.45; }
+.nba--High {
+  border-color: #ffd2cb;
+  background: var(--coral-soft);
+}
+.send-mode {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+/* Alerts */
+.al-group {
+  margin: 1.15rem 0 0.5rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.al {
+  display: grid;
+  grid-template-columns: 0.25rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.8rem 0.9rem 0.8rem 0;
+  margin-bottom: 0.5rem;
+}
+.al__rail {
+  align-self: stretch;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--primary);
+}
+.al.st-escalated .al__rail,
+.al.st-overdue .al__rail { background: var(--coral); }
+.al.st-due_soon .al__rail { background: var(--warm); }
+.al.st-done .al__rail,
+.al.st-closed .al__rail { background: var(--good); }
+.al__title { font-weight: 750; color: var(--navy); }
+.al__meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.al__state { font-weight: 750; }
+.st-escalated .al__state,
+.st-overdue .al__state { color: var(--coral); }
+.st-due_soon .al__state { color: var(--warm); }
+.al__actions { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 640px) {
+  .al { grid-template-columns: 0.25rem minmax(0, 1fr); }
+  .al__actions { grid-column: 2; justify-content: flex-start; }
+}
+
+/* Queue */
+.tbl-wrap { overflow-x: auto; }
+table.q { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+table.q th {
+  text-align: left;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  white-space: nowrap;
+}
+table.q td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.q tr:hover td { background: #f7f6fb; cursor: pointer; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.who { font-weight: 750; color: var(--navy); }
+@media (max-width: 760px) {
+  table.q thead { display: none; }
+  table.q tr { display: grid; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  table.q td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 0;
+    padding: 0.15rem 0.85rem;
+    text-align: right;
+  }
+  table.q td::before {
+    content: attr(data-l);
+    color: var(--muted);
+    font-weight: 650;
+    text-align: left;
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  background: rgb(26 26 46 / 35%);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 40;
+  animation: fadeIn var(--dur) var(--ease) both;
+}
+.drawer__panel {
+  width: min(26rem, 100%);
+  height: 100%;
+  overflow: auto;
+  background: var(--bg);
+  padding: 0.85rem;
+  border-left: 1px solid var(--line);
+  animation: slideInRight var(--dur-slow) var(--ease) both;
+}
+.drawer__close { margin-bottom: 0.55rem; }
+
+/* Automation */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1.15rem;
+}
+.flow__st {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+}
+.flow__st:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -0.55rem;
+  top: 1.4rem;
+  border: 0.3rem solid transparent;
+  border-left-color: var(--primary);
+}
+.flow__n {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.flow__st.is-key {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--line));
+  background: var(--primary-soft);
+}
+.flow__t { font-weight: 750; margin-bottom: 0.2rem; color: var(--navy); font-size: 0.9rem; }
+.flow__d { font-size: 0.78rem; color: var(--muted); }
+@media (max-width: 1100px) {
+  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow__st:nth-child(3)::after { display: none; }
+}
+@media (max-width: 640px) {
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .flow__st::after { display: none; }
+}
+table.rules { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+table.rules th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.7rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+table.rules td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+/* Toasts */
+.toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.45rem;
+  z-index: 50;
+  width: min(22rem, calc(100vw - 2rem));
+}
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 0.25rem solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  box-shadow: var(--shadow);
+  animation: toastIn var(--dur-slow) var(--ease) both;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.toast--out {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+.toast--hot { border-left-color: var(--coral); }
+.toast__t { font-weight: 750; color: var(--navy); }
+.toast__d { font-size: 0.8rem; color: var(--muted); }
+
+/* View enter: staggered, calm motion */
+.view-enter .page-header { animation: riseIn var(--dur-slow) var(--ease) both; }
+.view-enter .band { animation: riseIn var(--dur-slow) var(--ease) 40ms both; }
+.view-enter .result-hero { animation: riseIn var(--dur-slow) var(--ease) 70ms both; }
+.view-enter .work-row { animation: riseIn var(--dur-slow) var(--ease) 110ms both; }
+.view-enter .result-grid { animation: riseIn var(--dur-slow) var(--ease) 150ms both; }
+.view-enter .al-group,
+.view-enter .card.al,
+.view-enter .flow__st,
+.view-enter .card:not(.al) {
+  animation: riseIn var(--dur-slow) var(--ease) both;
+}
+.view-enter .lead-tab:nth-child(1) { animation: riseIn var(--dur-slow) var(--ease) 50ms both; }
+.view-enter .lead-tab:nth-child(2) { animation: riseIn var(--dur-slow) var(--ease) 90ms both; }
+.view-enter .lead-tab:nth-child(3) { animation: riseIn var(--dur-slow) var(--ease) 130ms both; }
+.view-enter .flow__st:nth-child(1) { animation-delay: 60ms; }
+.view-enter .flow__st:nth-child(2) { animation-delay: 90ms; }
+.view-enter .flow__st:nth-child(3) { animation-delay: 120ms; }
+.view-enter .flow__st:nth-child(4) { animation-delay: 150ms; }
+.view-enter .flow__st:nth-child(5) { animation-delay: 180ms; }
+.view-enter .flow__st:nth-child(6) { animation-delay: 210ms; }
+.view-enter .score__num { animation: scorePop 0.55s var(--ease) 180ms both; }
+.view-enter .bar__fill { animation: fillGrow var(--dur-slow) var(--ease) 200ms both; }
+
+/* Soft refresh: score / bars only (Next signal, lead switch) */
+.view-soft .score__num { animation: scorePop 0.45s var(--ease) both; }
+.view-soft .bar__fill { animation: fillGrow var(--dur-slow) var(--ease) both; }
+.view-soft .result-hero__nba { animation: riseIn var(--dur) var(--ease) both; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(18px); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes underlineIn {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes pulseSoft {
+  0% { box-shadow: 0 0 0 0 rgb(64 59 155 / 0%); }
+  40% { box-shadow: 0 0 0 4px rgb(64 59 155 / 12%); }
+  100% { box-shadow: 0 0 0 0 rgb(64 59 155 / 0%); }
+}
+@keyframes scorePop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fillGrow {
+  from { transform: scaleX(0.15); opacity: 0.5; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#live" aria-label="Stage Signal home">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand__text">
+          <span class="brand__name">Stage Signal</span>
+          <span class="brand__tag">University Living</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Views">
+        <a href="#live" data-tab="live">Live intent</a>
+        <a href="#alerts" data-tab="alerts">Alerts <b class="badge" id="alert-count" hidden>0</b></a>
+        <a href="#queue" data-tab="queue">Advisor queue</a>
+        <a href="#automation" data-tab="automation">Automation</a>
+      </nav>
+
+      <div class="advisor" title="Signed in as Neha, advisor">
+        <span class="avatar">N</span>
+        <span class="advisor__meta">
+          <span class="advisor__name">Neha</span>
+          <span class="advisor__role">Advisor</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app" aria-live="polite">
+    <p class="loading">Loading the intent engine…</p>
+  </main>
+
+  <footer class="foot">Stage Signal · University Living</footer>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script>
+(()=>{var W=Object.freeze(["exploring","applied","offer","offer_accepted","deposit","cas","visa_applied","visa_granted","booked"]),M=Object.freeze({exploring:"Exploring",applied:"Applied",offer:"Offer received",offer_accepted:"Offer accepted",deposit:"Deposit paid",cas:"CAS issued",visa_applied:"Visa applied",visa_granted:"Visa granted",booked:"Booked"}),$e=Object.freeze({exploring:5,applied:10,offer:30,offer_accepted:45,deposit:60,cas:80,visa_applied:85,visa_granted:90,booked:100}),we=Object.freeze(["offer","deposit","cas","visa_applied"]),D=Object.freeze({London:{floor:206,demand:1,floorSource:"universityliving.com London listing"},Manchester:{floor:165,demand:.9,floorSource:"sample"},Birmingham:{floor:155,demand:.85,floorSource:"sample"},Leeds:{floor:150,demand:.85,floorSource:"sample"},Glasgow:{floor:160,demand:.85,floorSource:"sample"},Edinburgh:{floor:190,demand:.9,floorSource:"sample"},Coventry:{floor:140,demand:.8,floorSource:"sample"}}),_e=Object.freeze([[/\b(ucl|university college london)\b/i,"UCL","London"],[/\b(kcl|king'?s college)\b/i,"King's College London","London"],[/\b(lse|london school of economics)\b/i,"LSE","London"],[/\bimperial\b/i,"Imperial College London","London"],[/\b(queen mary|qmul)\b/i,"Queen Mary University of London","London"],[/\b(manchester|uom)\b/i,"University of Manchester","Manchester"],[/\bbirmingham\b/i,"University of Birmingham","Birmingham"],[/\bleeds\b/i,"University of Leeds","Leeds"],[/\bglasgow\b/i,"University of Glasgow","Glasgow"],[/\bedinburgh\b/i,"University of Edinburgh","Edinburgh"],[/\bwarwick\b/i,"University of Warwick","Coventry"]]),xe=Object.freeze({R:.4,F:.2,E:.25,U:.15}),N=Object.freeze({cityCovered:50,cityUnknown:35,budgetOk:30,budgetNear:15,budgetUnknown:15,budgetNearRatio:.85,roomKnown:20,roomUnknown:10}),J=Object.freeze({web_view:1,key_page:2,whatsapp:3,call:3,form:4,link_request:6,crm:1}),X=Object.freeze({halfLifeHours:48,multiplier:10,max:100}),Se=Object.freeze([[60,100],[90,85],[120,70],[180,50],[1/0,25]]),Ae="09-15",Me=Object.freeze({lowMaxFit:40,inactiveDaysLow:30,highMinReadiness:60,highMinTotal:70,mediumMinReadiness:30,mediumMinTotal:45,potentialMinFit:50}),ua=Object.freeze(["High","Medium","Potential","Low"]),v=Object.freeze({hot:{dueMin:5,escMin:15},competitor:{dueMin:30,escMin:90},blocker:{dueMin:240,escMin:720},promise:{escAfterDueMin:120},stage:{dueMin:60,escMin:180},cooling:{dueMin:120,escMin:360,afterHours:72}}),w=Object.freeze({competitor:{label:"Competitor price",play:"Check price match and explain what is included"},visa_fear:{label:"Visa refusal fear",play:"Send the No Visa No Pay policy in one line, with the written policy"},parent:{label:"Parent decides",play:"Invite the parent to the chat and send a Hindi cost summary"},hall:{label:"Waiting for a university hall",play:"Offer a backup booking with free cancellation if a hall offer arrives"},budget:{label:"Budget stretch",play:"Share two options within budget plus monthly instalments"}}),Ie=Object.freeze(["competitor","visa_fear","parent","hall","budget"]),R=Object.freeze({price:"Asked about price",terms:"Asked about contract terms",payment:"Asked about instalments",link:"Requested the booking link",date:"Gave a move-in date"}),F=Object.freeze({marketing:.86,utility:.12,service:.12,freeServicePerMonth:1e3,serviceWindowHours:24,freeEntryWindowHours:72}),Z=Object.freeze({start:21,end:9}),Te=Object.freeze({High:.4,Medium:.18,Potential:.06,Low:.01}),Ee=51,Le=220,pa=Object.freeze(["student","parent","advisor","system","counsellor"]),ma=Object.freeze(["whatsapp","call","web","crm","system"]);function f(e){return Date.parse(`${e}:00+05:30`)}function Ce(e){return new Date(e+198e5).getUTCHours()}function ee(e,a=9){let t=new Date(e+198e5),s=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate(),a)-198e5;return s<=e&&(s+=864e5),s}var Oe=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function y(e,{withYear:a=!0}={}){if(e==null)return"\u2014";let t=new Date(e+198e5),s=String(t.getUTCHours()).padStart(2,"0"),n=String(t.getUTCMinutes()).padStart(2,"0");return`${`${t.getUTCDate()} ${Oe[t.getUTCMonth()]}${a?` ${t.getUTCFullYear()}`:""}`}, ${s}:${n}`}function G(e){if(!e)return"\u2014";let[a,t,s]=e.split("-").map(Number);return`${s} ${Oe[t-1]} ${a}`}function U(e){let a=Math.abs(e);if(a<36e5)return`${Math.max(1,Math.round(a/6e4))} min`;if(a<864e5){let s=Math.floor(a/36e5),n=Math.round(a%36e5/6e4);return n?`${s} h ${n} min`:`${s} h`}let t=Math.round(a/864e5);return`${t} day${t===1?"":"s"}`}function Ne(e){return Date.parse(`${e}T00:00:00+05:30`)}var Tt=["university","course","city","intake","source","budget","room","moveIn"],Re=["open","answered","resolved"];function He(e={}){return{id:e.id,name:e.name??"Unknown student",phone:e.phone??null,owner:e.owner??"Unassigned",counsellor:e.counsellor??null,createdAt:e.createdAt??null,university:null,course:null,city:null,intake:null,source:null,budget:null,room:null,moveIn:null,factMeta:{},conflicts:[],stage:null,stageConfidence:null,stageHistory:[],decisionMaker:"Student",parentInChat:!1,language:"English",blockers:{},buying:[],promises:[],activity:[],lastWhatsAppInbound:null,firstWhatsAppInbound:null,optedOut:!1,engagementFixed:null,lastActivityFixed:null,...e.profile}}function Ue(e){return e?W.indexOf(e):-1}function te(e){return e.lastActivityFixed!=null?e.lastActivityFixed:e.activity.reduce((a,t)=>Math.max(a,t.t),-1/0)}function Fe(e,a){let t=structuredClone(e),s=a.x??{},n={stageAdvanced:null,newBlockers:[],answered:[],resolved:[],newPromises:[],newBuying:[],conflicts:[],facts:[]},i=a.channel==="crm"||s.verified===!0,l=a.actor==="student"||a.actor==="parent";if(s.stage&&W.includes(s.stage)){let r=Ue(s.stage)>Ue(t.stage),p=s.stage===t.stage&&(s.confidence??0)>(t.stageConfidence??0);(r||p)&&(t.stage=s.stage,t.stageConfidence=s.confidence??.7,t.stageHistory.push({stage:s.stage,confidence:t.stageConfidence,channel:a.channel,evidence:s.evidence?.stage??a.text,t:a.t}),r&&(n.stageAdvanced=s.stage))}for(let r of Tt){let p=s.facts?.[r];if(p==null||p==="")continue;if(t.factMeta[r]?.verified&&!i&&t[r]!==p){let $={field:r,kept:t[r],rejected:p,channel:a.channel,t:a.t};t.conflicts.push($),n.conflicts.push($);continue}t[r]!==p&&n.facts.push(r),t[r]=p,t.factMeta[r]={verified:i,channel:a.channel,t:a.t}}for(let r of s.blockers??[])w[r]&&(!t.blockers[r]||t.blockers[r].status==="resolved")&&(t.blockers[r]={status:"open",since:a.t,updated:a.t,evidence:s.evidence?.[r]??a.text},n.newBlockers.push(r));let c=(r,p,b)=>{let $=t.blockers[r];$&&Re.indexOf(p)>Re.indexOf($.status)&&($.status=p,$.updated=a.t,b.push(r))};for(let r of s.answer??[])c(r,"answered",n.answered);for(let r of s.resolve??[])c(r,"resolved",n.resolved);for(let r of s.buying??[])R[r]&&!t.buying.includes(r)&&(t.buying.push(r),n.newBuying.push(r));if(s.decisionMaker&&(t.decisionMaker=s.decisionMaker),s.parentInChat!=null&&(t.parentInChat=s.parentInChat),a.actor==="parent"&&(t.parentInChat=!0,t.decisionMaker="Parent"),s.language&&(t.language=s.language),s.promise?.dueAt){let r={id:`${a.id}:promise`,label:s.promise.label,dueAt:s.promise.dueAt,t:a.t};t.promises.push(r),n.newPromises.push(r)}let d=s.weight??(s.activity?J[s.activity]:0);return d>0&&t.activity.push({t:a.t,w:d,channel:a.channel}),l&&a.channel==="whatsapp"&&(t.lastWhatsAppInbound=a.t,t.firstWhatsAppInbound==null&&(t.firstWhatsAppInbound=a.t)),s.optOut&&(t.optedOut=!0),{profile:t,changes:n}}function Et(e){return $e[e.stage]??0}function Lt(e){let a=D[e.city],t=a?N.cityCovered:e.city?0:N.cityUnknown;return e.budget==null?t+=N.budgetUnknown:a&&e.budget>=a.floor?t+=N.budgetOk:a&&e.budget>=a.floor*N.budgetNearRatio&&(t+=N.budgetNear),t+=e.room?N.roomKnown:N.roomUnknown,t}function Ct(e,a){if(e.engagementFixed!=null)return e.engagementFixed;let t=0;for(let s of e.activity)s.t>a||(t+=s.w*.5**((a-s.t)/36e5/X.halfLifeHours));return Math.min(X.max,Math.round(X.multiplier*t))}function ae(e){return e.moveIn?e.moveIn:`${/\d{4}/.exec(e.intake??"")?.[0]??"2027"}-${Ae}`}function Pe(e,a){return Math.ceil((Ne(ae(e))-a)/864e5)}function Ot(e,a){let t=Pe(e,a),s=Se.find(([i])=>t<=i)[1],n=D[e.city]?.demand??1;return Math.round(s*n)}function Be(e){return Object.entries(e.blockers).filter(([,a])=>a.status!=="resolved").map(([a,t])=>({type:a,...t}))}function De(e,a){let t=te(e);return Number.isFinite(t)?(a-t)/864e5:1/0}function Nt({R:e,F:a,total:t},s,n){let i=Me;return s.optedOut?{group:"Low",rule:"Opted out",blocked:!1}:a<i.lowMaxFit?{group:"Low",rule:"Poor fit",blocked:!1}:De(s,n)>i.inactiveDaysLow?{group:"Low",rule:"Inactive 30+ days",blocked:!1}:e>=i.highMinReadiness&&t>=i.highMinTotal?Be(s).length?{group:"Medium",rule:"High intent, held by a blocker",blocked:!0}:{group:"High",rule:"Ready and active",blocked:!1}:e>=i.mediumMinReadiness&&t>=i.mediumMinTotal?{group:"Medium",rule:"Progressing",blocked:!1}:a>=i.potentialMinFit?{group:"Potential",rule:"Good fit, early stage",blocked:!1}:{group:"Low",rule:"Weak signals",blocked:!1}}function q(e,a){let t=Et(e),s=Lt(e),n=Ct(e,a),i=Ot(e,a),l=xe,c=Math.round(l.R*t+l.F*s+l.E*n+l.U*i),{group:d,rule:r,blocked:p}=Nt({R:t,F:s,total:c},e,a);return{R:t,F:s,E:n,U:i,total:c,group:d,rule:r,blocked:p,daysToMoveIn:Pe(e,a),inactiveDays:De(e,a),openBlockers:Be(e).map(b=>b.type)}}function ce(e,a){let t=e.university??"campus";if(e.optedOut)return{key:"stop",kind:"none",title:"Stop contact",detail:"Student opted out. Remove from all sequences."};if(a.group==="High")return{key:"call_now",kind:"call",title:"Call now and close",detail:`Call within 5 minutes. Send 3 rooms near ${t} with the booking link and ask for call permission.`};let s=a.openBlockers;for(let n of Ie)if(s.includes(n))return{key:`blocker_${n}`,kind:"promo",title:`Address: ${w[n].label}`,detail:w[n].play,blocker:n};if(a.group==="Low")return{key:"low",kind:"none",title:"No advisor time",detail:"Low-cost monthly digest only."};if(a.group==="Potential")return{key:"nurture",kind:"promo",title:"Nurture until the offer",detail:"Send the monthly area guide and ask permission to message when the offer arrives."};switch(e.stage){case"offer":return{key:"play_offer",kind:"promo",title:"Rooms near campus",detail:`Send 3 rooms near ${t} with No University No Pay.`};case"offer_accepted":case"deposit":return{key:"play_shortlist",kind:"promo",title:"Shortlist and instalments",detail:"Send a 3-room shortlist with monthly instalments and no-deposit options."};case"cas":case"visa_applied":case"visa_granted":return{key:"play_book",kind:"transactional",title:"Send the booking link",detail:"Send the booking link for the shortlisted room with No Visa No Pay."};default:return{key:"qualify",kind:"promo",title:"Qualify",detail:"Send the qualification form: university, intake, offer status, budget, room type."}}}function de(e,a,t){let s=[];if(a.kind==="none")return{mode:"none",label:"No message",costINR:0,notes:["No outbound message for this action."]};if(e.optedOut)return{mode:"blocked",label:"Do not send",costINR:0,notes:["Student opted out."]};let n=e.firstWhatsAppInbound!=null?t-e.firstWhatsAppInbound:1/0,i=e.lastWhatsAppInbound!=null?t-e.lastWhatsAppInbound:1/0,l=/\bad\b/i.test(e.source??""),c,d,r,p=null,b=!1;l&&n<=F.freeEntryWindowHours*36e5?(c="free_entry",d="Free reply window open",r=0):i<=F.serviceWindowHours*36e5?(c="service",d="Reply window open",r=F.service):(c="template",p=a.kind==="transactional"?"utility":"marketing",r=F[p],d=p==="utility"?"Utility template":"Marketing template",p==="marketing"&&(b=!0));let $=Ce(t),g=$>=Z.start||$<Z.end,x=null;g&&a.kind!=="call"&&(x=ee(t,Z.end),s.push(`Quiet hours: automated send held until ${y(x)}.`));let m=e.language==="Hinglish"?"Hinglish":e.decisionMaker==="Parent"?"English + Hindi summary":"English";return{mode:c,label:d,category:p,costINR:r,capRisk:b,holdUntil:x,language:m,notes:s}}function je(e,a){let t=[],s=e.stageHistory.at(-1);if(e.stage){let i=s?` (${s.channel}, ${Math.round(s.confidence*100)}%)`:"";t.push({sign:"+",text:`${M[e.stage]}${i}`})}for(let i of e.buying.slice(-2).reverse())t.push({sign:"+",text:R[i]});a.E>=40&&t.push({sign:"+",text:"Active in the last 72 hours"}),a.daysToMoveIn<=120&&t.push({sign:"+",text:`Move-in in ${a.daysToMoveIn} days`}),e.parentInChat&&t.push({sign:"+",text:"Parent is in the conversation"});for(let i of a.openBlockers)t.push({sign:"-",text:`${w[i].label} (${e.blockers[i].status})`});Number.isFinite(a.inactiveDays)&&a.inactiveDays>=3&&t.push({sign:"-",text:`No activity for ${Math.floor(a.inactiveDays)} days`}),!D[e.city]&&e.city&&t.push({sign:"-",text:`${e.city} is not covered`});let n=D[e.city];return n&&e.budget!=null&&e.budget<n.floor&&t.push({sign:"-",text:`Budget \xA3${e.budget} is below the \xA3${n.floor} city floor`}),e.optedOut&&t.push({sign:"-",text:"Opted out"}),t}var j="open";function Y({leadId:e,type:a,key:t,title:s,detail:n,createdAt:i,dueAt:l,escalateAt:c,owner:d}){return{id:`${t}@${i}`,leadId:e,type:a,key:t,title:s,detail:n,owner:d,createdAt:i,dueAt:l,escalateAt:c,status:j,closedAt:null,closedNote:null}}function P(e,a){return e.status!==j?e.status:a>=e.escalateAt?"escalated":a>=e.dueAt?"overdue":e.dueAt-a<=36e5?"due_soon":"upcoming"}function Rt(e,a,t){return{...e,status:"closed",closedAt:a,closedNote:t}}function Ut(e,a){return e.some(t=>t.key===a&&t.status===j)}function We({alarms:e,profile:a,event:t,changes:s,before:n,after:i,now:l}){let c=e.slice(),d=[],r=a.id,p=a.owner,b=t.x??{},$=t.actor==="student"||t.actor==="parent",g=(m,O)=>{c=c.map(B=>B.leadId===r&&B.status===j&&m(B)?(d.push({kind:"alarm_closed",text:`Alarm closed: ${B.title} (${O})`}),Rt(B,l,O)):B)},x=m=>{Ut(c,m.key)||(c.push(m),d.push({kind:"alarm_created",text:`Follow-up set: ${m.title} \xB7 due ${y(m.dueAt)}`}))};b.play&&g(m=>m.type==="stage","stage message sent"),$&&g(m=>(m.type==="promise"||m.type==="cooling")&&m.createdAt<t.t,"student re-engaged");for(let m of[...s.answered,...s.resolved])g(O=>(O.type==="blocker"||O.type==="competitor")&&O.key.endsWith(`:${m}`),s.resolved.includes(m)?"blocker resolved":"blocker answered");for(let m of s.newBlockers){let O=m==="competitor"?v.competitor:v.blocker;x(Y({leadId:r,owner:p,type:m==="competitor"?"competitor":"blocker",key:`blocker:${r}:${m}`,title:`${w[m].label}: ${a.name}`,detail:w[m].play,createdAt:l,dueAt:l+O.dueMin*6e4,escalateAt:l+O.escMin*6e4}))}for(let m of s.newPromises)x(Y({leadId:r,owner:p,type:"promise",key:`promise:${m.id}`,title:`Follow up: ${a.name} said "${m.label}"`,detail:"Follow up at the time the student committed to.",createdAt:l,dueAt:m.dueAt,escalateAt:m.dueAt+v.promise.escAfterDueMin*6e4}));return s.stageAdvanced&&we.includes(s.stageAdvanced)&&!b.play&&x(Y({leadId:r,owner:p,type:"stage",key:`stage:${r}:${s.stageAdvanced}`,title:`${M[s.stageAdvanced]}: send the stage message to ${a.name}`,detail:"Send the message for this stage through the WhatsApp send check.",createdAt:l,dueAt:l+v.stage.dueMin*6e4,escalateAt:l+v.stage.escMin*6e4})),i.group==="High"&&n.group!=="High"&&(g(m=>m.type==="stage"||m.type==="cooling","superseded by hot-lead alert"),x(Y({leadId:r,owner:p,type:"hot",key:`hot:${r}:${l}`,title:`Hot lead: ${a.name} (${i.total})`,detail:"Call within 5 minutes with exact rooms and the booking link.",createdAt:l,dueAt:l+v.hot.dueMin*6e4,escalateAt:l+v.hot.escMin*6e4}))),{alarms:c,log:d}}function Ge({alarms:e,profile:a,score:t,lastActivity:s,now:n}){if(!["High","Medium"].includes(t.group))return{alarms:e,log:[]};if(!Number.isFinite(s)||n-s<v.cooling.afterHours*36e5)return{alarms:e,log:[]};let i=`cool:${a.id}:${s}`;if(e.some(c=>c.key===i))return{alarms:e,log:[]};let l=Y({leadId:a.id,owner:a.owner,type:"cooling",key:i,title:`Intent cooling: ${a.name}`,detail:"No activity for 72 hours. Re-engage inside the reply window or with a utility check-in.",createdAt:n,dueAt:n+v.cooling.dueMin*6e4,escalateAt:n+v.cooling.escMin*6e4});return{alarms:[...e,l],log:[{kind:"alarm_created",text:`Follow-up set: ${l.title}`}]}}function qe(e,a,t){return e.map(s=>s.id===a&&s.status===j?{...s,status:"done",closedAt:t,closedNote:"marked done"}:s)}function Ye(e,a,t,s=60){return e.map(n=>{if(n.id!==a||n.status!==j)return n;let i=Math.max(n.dueAt,t)+s*6e4;return{...n,dueAt:i,escalateAt:i+(n.escalateAt-n.dueAt)}})}var Ht=/\b(hai|hain|kya|nahi|kitn[ae]|kar|karna|mera|meri|aa gaya|ho gaya|papa|mummy|batata|batati|sasta|kal|abhi|bas|theek|wapas|milega|chahiye|baad)\b/i,ue={stage:[["booked",/\b(booked|booking (is )?(done|confirmed))\b/i,.8],["visa_granted",/\bvisa\b[^.!?]{0,25}\b(approved|granted|mil gaya|aa gaya|received)\b/i,.8],["visa_applied",/\bvisa\b[^.!?]{0,25}\b(applied|apply ho gaya|submitted|biometric)\b/i,.75],["cas",/\bcas\b[^.!?]{0,20}\b(aa gaya|received|issued|mil gaya|got)\b|\b(got|received) (my |the )?cas\b/i,.85],["deposit",/\b(deposit|tuition fee|fees?)\b[^.!?]{0,30}\b(paid|pay (ho gaya|kar diya)|done)\b/i,.8],["offer_accepted",/\b(accepted|accept kar (diya|liya))\b[^.!?]{0,15}\boffer\b|\boffer\b[^.!?]{0,20}\b(accepted|accept kar (diya|liya))\b/i,.75],["offer",/\b(got|received|mil gaya|aa gaya)\b[^.!?]{0,20}\b(offer|admit)\b|\b(offer|admit)\b[^.!?]{0,20}\b(aa gaya|mil gaya|received|got)\b/i,.75],["exploring",/\b(just (looking|exploring)|bas dekh rah[ai])\b/i,.6]],blockers:[["visa_fear",/\b(reject|refus|refund|paisa wapas|money back)/i],["parent",/\b(papa|mummy|dad|mom|father|mother|parents?)\b/i],["hall",/\b(uni(versity)? hall|halls?|uni accommodation)\b/i],["budget",/\b(sasta|cheaper|expensive|zyada|mehenga|over (my )?budget|budget)\b/i],["competitor",/\b(another site|other site|kam mein|cheaper on|amber|uniacco|casita)\b/i]],buying:[["link",/\b(link|book (it|now)|confirm (kar|the room)|confirm)\b/i],["terms",/\b(contract|\d+[- ]?weeks?|tenancy|move[- ]?in)\b/i],["payment",/\b(instal+ment|emi|payment plan|monthly)\b/i],["price",/\b(price|kitn[ae] ka|how much|cost|rent)\b/i]]};function z(e,a){let t=a.exec(e);if(!t)return null;let s=e.split(/(?<=[.!?])\s+/),n=0;for(let i of s){let l=e.indexOf(i,n);if(t.index>=l&&t.index<l+i.length)return i.trim().slice(0,120);n=l+i.length}return t[0]}function Ft(e,a){if(/\b(kal|tomorrow)\b/i.test(e))return{label:z(e,/\b(kal|tomorrow)\b/i),dueAt:a+864e5};if(/\b(next week|agle hafte)\b/i.test(e))return{label:z(e,/\b(next week|agle hafte)\b/i),dueAt:a+7*864e5};let t=/\b(?:after|baad)\s+(\d{1,2})\s*(pm|baje)?/i.exec(e)||/\b(\d{1,2})\s*(pm|baje)\s*(?:ke baad|after)?/i.exec(e);if(t){let s=Number(t[1]);if(/pm/i.test(t[2]??"")&&s<12&&(s+=12),s>=0&&s<=23)return{label:t[0].trim(),dueAt:ee(a,s)}}return null}function ze(e,a){let t={evidence:{},blockers:[],buying:[],answer:[],resolve:[],facts:{}},s=String(e??"").trim();if(!s)return{...t,understood:!1};for(let[d,r,p]of ue.stage)if(r.test(s)){t.stage=d,t.confidence=p,t.evidence.stage=z(s,r);break}for(let[d,r]of ue.blockers)r.test(s)&&(t.blockers.push(d),t.evidence[d]=z(s,r));(t.blockers.includes("parent")||a.actor==="parent")&&(t.decisionMaker="Parent"),a.actor==="parent"&&(t.blockers=t.blockers.filter(d=>d!=="parent"));for(let[d,r]of ue.buying)r.test(s)&&t.buying.push(d);for(let[d,r,p]of _e)if(d.test(s)){t.facts.university=r,t.facts.city=p,t.evidence.university=z(s,d);break}let n=/£\s?(\d{2,3})/.exec(s);n&&(t.facts.budget=Number(n[1]));let i=/\b(\d{1,2})\s?(sep|sept|september)\b/i.exec(s);i&&(t.facts.moveIn=`2027-09-${String(i[1]).padStart(2,"0")}`,t.buying.push("date"));let l=a.openBlockers??[];if(/\b(hall nahi mila|no hall|didn'?t get (the|a)? ?hall|hall rejected)\b/i.test(s)&&l.includes("hall")&&(t.resolve.push("hall"),t.blockers=t.blockers.filter(d=>d!=="hall")),/\b(theek hai|okay|ok|fine|agreed|haan|go ahead|confirm)\b/i.test(s))for(let d of["parent","visa_fear","budget"])l.includes(d)&&!t.blockers.includes(d)&&t.resolve.push(d);let c=Ft(s,a.now);return c&&(t.promise=c),/\b(stop|unsubscribe|not interested)\b/i.test(s)&&(t.optOut=!0),Ht.test(s)&&(t.language="Hinglish"),t.buying=[...new Set(t.buying)],t.activity=t.buying.includes("link")?"link_request":a.channel==="call"?"call":"whatsapp",t.understood=!!(t.stage||t.blockers.length||t.buying.length||t.promise||t.optOut||t.resolve.length||n),t.engine="rules",t}function se(e,a=e.createdAt??Date.now()){let t=He(e);return{profile:t,now:a,score:q(t,a),alarms:[],history:[],seen:[]}}function Pt({profile:e,before:a,after:t,changes:s,alarmLog:n,nba:i}){let l=[];s.stageAdvanced&&l.push({kind:"crm",text:`Stage moved to ${M[s.stageAdvanced]??s.stageAdvanced}`}),a.group!==t.group?l.push({kind:"tag",text:`Intent tagged ${t.group}`}):a.total!==t.total&&l.push({kind:"crm",text:`Intent score updated to ${t.total}`}),t.group==="High"&&a.group!=="High"&&(l.push({kind:"alert",text:`Hot-lead alert sent to ${e.owner}`}),l.push({kind:"whatsapp",text:"Call-permission request queued"}),e.counsellor&&l.push({kind:"counsellor",text:`Counsellor ${e.counsellor} notified \u2014 ready to book`}));for(let c of s.newBlockers)l.push({kind:"draft",text:`Reply drafted: ${w[c].play}`});return l.push(...n),l.length||l.push({kind:"none",text:`No new action \xB7 next: ${i.title}`}),l}function pe(e,a){if(e.seen.includes(a.id))return{state:e,result:null};let t=Math.max(e.now,a.t),s=q(e.profile,t),{profile:n,changes:i}=Fe(e.profile,a),l=q(n,t),{alarms:c,log:d}=We({alarms:e.alarms,profile:n,event:a,changes:i,before:s,after:l,now:t}),r=ce(n,l),p=de(n,r,t),b=Pt({profile:n,before:s,after:l,changes:i,alarmLog:d,nba:r}),$={eventId:a.id,t:a.t,before:{total:s.total,group:s.group},after:{total:l.total,group:l.group,blocked:l.blocked},changes:i,stageLabel:i.stageAdvanced?M[i.stageAdvanced]:null,automations:b};return{state:{...e,now:t,profile:n,score:l,alarms:c,history:[...e.history,{event:a,result:$}],seen:[...e.seen,a.id]},result:$}}function Ve(e,a){let t=e.now+a,s=q(e.profile,t),{alarms:n,log:i}=Ge({alarms:e.alarms,profile:e.profile,score:s,lastActivity:te(e.profile),now:t});return{state:{...e,now:t,score:s,alarms:n},log:i}}function V(e){let{profile:a,score:t,now:s}=e,n=ce(a,t);return{profile:a,score:t,now:s,nba:n,send:de(a,n,s),reasons:je(a,t)}}function Bt(e){let t=(Te[e.group]??0)+(e.total-50)*.003;return Math.min(.95,Math.max(.005,t))}function Dt(e){return(e.budget??Le)*Ee}function jt(e,a){return a.group==="Low"?0:Math.round(Bt(a)*Dt(e)*(.5+a.U/100))}function Ke(e,a="intent"){let t=e.map(n=>({...n,priority:jt(n.profile,n.score)}));return(a==="arrival"?t.sort((n,i)=>(n.profile.createdAt??0)-(i.profile.createdAt??0)):t.sort((n,i)=>i.priority-n.priority||i.score.total-n.score.total)).map((n,i)=>({...n,rank:i+1}))}var Qe=[{id:"lead-riya",persona:"Ready to book after a visa scare",seed:{id:"lead-riya",name:"Riya Sharma",phone:"+91 98201 47210",owner:"Neha",counsellor:"BrightPath Overseas",createdAt:f("2026-11-18T11:00")},events:[{id:"r1",t:f("2026-11-18T11:00"),channel:"crm",actor:"counsellor",text:"Lead created by counsellor BrightPath Overseas: UCL, MSc Data Science, September 2027 intake.",x:{stage:"applied",confidence:.9,facts:{university:"UCL",course:"MSc Data Science",city:"London",intake:"Sep 2027",source:"Counsellor referral"},activity:"crm"},expect:{total:25,group:"Potential"}},{id:"r2",t:f("2026-11-20T21:10"),channel:"web",actor:"student",text:"Viewed 3 studios near Bloomsbury. Filters: move-in Sep 2027, up to \xA3300 a week.",x:{facts:{budget:300,room:"Studio"},weight:2,evidence:{budget:"up to \xA3300 a week"}},expect:{total:34,group:"Potential"}},{id:"r3",t:f("2027-04-08T13:05"),channel:"whatsapp",actor:"student",text:"Hi! Got my offer from UCL for MSc Data Science. Studios kitne ke hain near campus?",x:{stage:"offer",confidence:.92,buying:["price"],language:"Hinglish",activity:"whatsapp",evidence:{stage:"Got my offer from UCL"}},expect:{total:47,group:"Medium"}},{id:"r4",t:f("2027-04-08T13:06"),channel:"system",actor:"system",text:"Auto-reply sent: 3 studios near UCL from \xA3262 a week, with No University No Pay.",x:{play:!0},expect:{total:47,group:"Medium"}},{id:"r5",t:f("2027-04-22T22:40"),channel:"web",actor:"student",text:"Opened the No Visa No Pay policy twice and viewed the monthly instalment plan.",x:{weight:4},expect:{total:50,group:"Medium"}},{id:"r6",t:f("2027-05-14T18:20"),channel:"call",actor:"student",text:'AI voice agent call: "Deposit UCL ko pay kar diya hai. Bas papa pooch rahe the, visa reject hua toh paisa wapas milega kya?"',x:{stage:"deposit",confidence:.88,blockers:["visa_fear","parent"],decisionMaker:"Parent",language:"Hinglish",activity:"call",evidence:{stage:"Deposit UCL ko pay kar diya hai",visa_fear:"visa reject hua toh paisa wapas milega kya?",parent:"papa pooch rahe the"}},expect:{total:59,group:"Medium"}},{id:"r7",t:f("2027-05-14T18:45"),channel:"whatsapp",actor:"advisor",text:"Neha sent the No Visa No Pay policy and invited Mr. Sharma (father) to the chat.",x:{answer:["visa_fear","parent"],parentInChat:!0,play:!0},expect:{total:59,group:"Medium"}},{id:"r8",t:f("2027-05-15T09:30"),channel:"whatsapp",actor:"parent",text:"Namaste. 51 weeks contract theek hai. Monthly instalment ka option hai na?",x:{buying:["terms","payment"],resolve:["parent","visa_fear"],language:"Hinglish",activity:"whatsapp"},expect:{total:65,group:"Medium"}},{id:"r9",t:f("2027-06-10T16:00"),channel:"crm",actor:"counsellor",text:"Counsellor update: CAS issued.",x:{stage:"cas",confidence:.97,activity:"crm"},expect:{total:65,group:"Medium"}},{id:"r10",t:f("2027-06-10T19:12"),channel:"whatsapp",actor:"student",text:"CAS aa gaya! Can I move in on 12 Sept? Please send the booking link for the Gower Street studio.",x:{stage:"cas",confidence:.95,buying:["link","terms","date"],facts:{moveIn:"2027-09-12"},activity:"link_request",evidence:{stage:"CAS aa gaya!",moveIn:"move in on 12 Sept"}},expect:{total:80,group:"High"}}]},{id:"lead-arjun",persona:"Parent-led, budget stretch, competitor quote",seed:{id:"lead-arjun",name:"Arjun Mehta",phone:"+91 99300 51822",owner:"Rahul",counsellor:null,createdAt:f("2027-03-02T10:00")},events:[{id:"a1",t:f("2027-03-02T10:00"),channel:"crm",actor:"system",text:"Lead created from an Instagram Click-to-WhatsApp ad: LSE, MSc Finance, September 2027 intake.",x:{stage:"applied",confidence:.9,facts:{university:"LSE",course:"MSc Finance",city:"London",intake:"Sep 2027",source:"Instagram Click-to-WhatsApp ad"},activity:"crm"},expect:{total:25,group:"Potential"}},{id:"a2",t:f("2027-03-02T10:01"),channel:"whatsapp",actor:"student",text:"Hi, looking for rooms near LSE. Offer aa gaya hai, accept karna baaki hai.",x:{stage:"offer",confidence:.9,language:"Hinglish",activity:"whatsapp",evidence:{stage:"Offer aa gaya hai"}},expect:{total:41,group:"Potential"}},{id:"a3",t:f("2027-03-02T10:02"),channel:"whatsapp",actor:"student",text:"WhatsApp form submitted: budget \xA3240 a week, en-suite, move-in 15 Sep 2027. Auto-reply sent: 3 en-suites near LSE with No University No Pay.",x:{facts:{budget:240,room:"En-suite",moveIn:"2027-09-15"},buying:["date"],activity:"form",play:!0},expect:{total:56,group:"Medium"}},{id:"a4",t:f("2027-03-20T20:30"),channel:"call",actor:"student",text:'Advisor call: "Mummy-papa decide karenge, unko total cost rupees mein chahiye. \xA3240 thoda zyada hai. Kal tak batata hoon."',x:{blockers:["parent","budget"],decisionMaker:"Parent",language:"Hinglish",activity:"call",promise:{label:"Kal tak batata hoon",dueAt:f("2027-03-21T20:30")},evidence:{parent:"Mummy-papa decide karenge",budget:"\xA3240 thoda zyada hai"}},expect:{total:47,group:"Medium"}},{id:"a5",t:f("2027-03-20T21:00"),channel:"whatsapp",actor:"advisor",text:"Rahul sent a rupee cost breakdown for the parents and 2 en-suites under \xA3230 a week with monthly instalments.",x:{answer:["parent","budget"],play:!0},expect:{total:47,group:"Medium"}},{id:"a6",t:f("2027-03-21T12:00"),channel:"web",actor:"student",text:"Compared 2 en-suites in Holborn and opened the payment plan page.",x:{weight:2},expect:{total:51,group:"Medium"}},{id:"a7",t:f("2027-04-05T15:10"),channel:"whatsapp",actor:"student",text:"Offer accept kar diya. But same room another site pe \xA325 kam mein dikh raha hai.",x:{stage:"offer_accepted",confidence:.85,blockers:["competitor"],language:"Hinglish",activity:"whatsapp",evidence:{stage:"Offer accept kar diya",competitor:"another site pe \xA325 kam mein"}},expect:{total:53,group:"Medium"}}]},{id:"lead-sneha",persona:"Waiting on a university hall",seed:{id:"lead-sneha",name:"Sneha Iyer",phone:"+91 90040 66315",owner:"Neha",counsellor:"Global Pathways",createdAt:f("2027-02-10T12:00")},events:[{id:"s1",t:f("2027-02-10T12:00"),channel:"web",actor:"student",text:"Website enquiry form: University of Manchester, MSc Management, September 2027. Says she holds an offer. Auto-reply sent with rooms near campus.",x:{stage:"offer",confidence:.7,facts:{university:"University of Manchester",course:"MSc Management",city:"Manchester",intake:"Sep 2027",source:"Website enquiry form"},weight:1,play:!0,evidence:{stage:"Says she holds an offer"}},expect:{total:33,group:"Potential"}},{id:"s2",t:f("2027-02-11T19:00"),channel:"web",actor:"student",text:"Viewed 5 studios near Oxford Road. Filters: move-in Sep 2027, up to \xA3200 a week.",x:{facts:{budget:200,room:"Studio"},weight:2},expect:{total:42,group:"Potential"}},{id:"s3",t:f("2027-04-02T17:30"),channel:"whatsapp",actor:"student",text:"Deposit pay ho gaya. But main uni hall ka result wait kar rahi hoon, woh sasta hai.",x:{stage:"deposit",confidence:.85,blockers:["hall"],language:"Hinglish",activity:"whatsapp",evidence:{stage:"Deposit pay ho gaya",hall:"uni hall ka result wait kar rahi hoon"}},expect:{total:58,group:"Medium"}},{id:"s4",t:f("2027-04-02T17:40"),channel:"whatsapp",actor:"advisor",text:"Neha offered a backup booking with free cancellation if a hall offer arrives by 31 July (partner terms).",x:{answer:["hall"],play:!0},expect:{total:58,group:"Medium"}},{id:"s5",t:f("2027-06-02T13:00"),channel:"call",actor:"student",text:'AI voice agent call: "CAS aa gaya. Visa next week apply karungi. Hall ka abhi tak kuch nahi aaya."',x:{stage:"cas",confidence:.9,language:"Hinglish",activity:"call",promise:{label:"Visa next week apply karungi",dueAt:f("2027-06-09T13:00")},evidence:{stage:"CAS aa gaya"}},expect:{total:69,group:"Medium"}},{id:"s6",t:f("2027-07-30T18:00"),channel:"whatsapp",actor:"student",text:"Hall nahi mila. Visa apply ho gaya hai. Backup wala room confirm kar do please, 13 Sept move-in.",x:{stage:"visa_applied",confidence:.85,resolve:["hall"],buying:["link","date"],facts:{moveIn:"2027-09-13"},activity:"link_request",language:"Hinglish",evidence:{stage:"Visa apply ho gaya hai",moveIn:"13 Sept move-in"}},expect:{total:83,group:"High"}}]}];var Wt={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},o=e=>String(e??"").replace(/[&<>"']/g,a=>Wt[a]),C=(e,a="")=>`<span class="pill g-${o(e)}">${o(e)}${a?` \xB7 ${o(a)}`:""}</span>`,Gt={whatsapp:"WhatsApp",call:"Call",web:"Web / app",crm:"CRM",system:"System"},ne=e=>`<span class="ch ch-${o(e)}">${o(Gt[e]??e)}</span>`,qt={student:"Student",parent:"Parent",advisor:"Advisor",system:"Automation",counsellor:"Counsellor"},oe=e=>qt[e]??e,me=e=>String(e??"?").split(/\s+/).map(a=>a[0]).slice(0,2).join("").toUpperCase();var K=e=>e==null?"\u2014":`\xA3${e}/wk`;function H({title:e,detail:a="",hot:t=!1,action:s=null}){let n=document.getElementById("toasts");if(!n)return;let i=document.createElement("div");if(i.className=`toast${t?" toast--hot":""}`,i.innerHTML=`<div class="toast__t">${o(e)}</div>${a?`<div class="toast__d">${o(a)}</div>`:""}`,s){let c=document.createElement("button");c.className="btn btn--sm",c.style.marginTop="8px",c.textContent=s.label,c.addEventListener("click",()=>{s.run(),i.remove()}),i.append(c)}for(n.append(i);n.children.length>4;)n.firstElementChild.remove();setTimeout(()=>{i.classList.add("toast--out"),setTimeout(()=>i.remove(),220)},t?9e3:5e3)}var Yt={"lead-riya":6,"lead-arjun":4,"lead-sneha":3},u={tab:"live",lead:"lead-riya",selected:{},queueMode:"intent",alertFilter:"active",drawer:null},k={},Xe=new Set,Ze=e=>Xe.add(e),A=()=>Xe.forEach(e=>e());function et(e){return{scenario:e,state:se(e.seed),idx:0,custom:0}}function fe(e,a,t){let s=e.state.profile.name;for(let n of e.state.alarms)if(a.has(n.id))t!=null&&n.status==="open"&&P(n,e.state.now)==="escalated"&&P(n,t)!=="escalated"&&H({title:"Escalated to team lead",detail:n.title,hot:!0});else{let i=n.type==="hot";H({title:i?`Hot lead: ${s}`:n.title,detail:i?`Score ${e.state.score.total}. Call within 5 minutes. Due ${y(n.dueAt,{withYear:!1})}.`:`Due ${y(n.dueAt,{withYear:!1})}`,hot:i,action:i?{label:"Open alerts",run:()=>{location.hash="#alerts"}}:null})}}function he(e,{quiet:a=!1}={}){let t=k[e],s=t.scenario.events[t.idx];if(!s)return null;let n=new Set(t.state.alarms.map(c=>c.id)),i=t.state.now,l=pe(t.state,s);return t.state=l.state,t.idx+=1,u.selected[e]=s.id,a||fe(t,n,i),l.result}var Je=Promise.resolve();function zt(e,a){let t=new Set(a.seen??[]),s=0;for(;s<e.events.length&&t.has(e.events[s].id);)s+=1;let n=(a.history??[]).filter(i=>i.event?.custom).length;return{idx:s,custom:n}}function ie(e){let a=structuredClone(e);a.source="console",Je=Je.then(async()=>{let t=await fetch("/api/state",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(a)});if(!t.ok){let s=`Could not save (${t.status})`;try{s=(await t.json()).error??s}catch{}H({title:"Not saved to Supabase",detail:s})}}).catch(t=>H({title:"Not saved to Supabase",detail:t.message}))}function Q(){let e=ge();e&&ie(e.state)}async function Vt(){try{let e=await fetch("/api/state");if(!e.ok)return[];let a=await e.json();return Array.isArray(a)?a:[]}catch{return[]}}async function tt(){let e=new Map((await Vt()).map(a=>[a.profile.id,a]));for(let a of Qe){let t=e.get(a.id);if(t?.source==="console"){let{idx:s,custom:n}=zt(a,t);k[a.id]={scenario:a,state:t,idx:s,custom:n}}else{k[a.id]=et(a);for(let s=0;s<(Yt[a.id]??0);s+=1)he(a.id,{quiet:!0});ie(k[a.id].state)}}}var ge=()=>k[u.lead],re=(e=u.lead)=>k[e].idx<k[e].scenario.events.length;function at(){he(u.lead),A(),Q()}function st(){for(;re();)he(u.lead);A(),Q()}function nt(){let e=k[u.lead];k[u.lead]=et(e.scenario),u.selected[u.lead]=null,A(),Q()}function ot(e){let a=ge(),t=new Set(a.state.alarms.map(n=>n.id)),s=a.state.now;a.state=Ve(a.state,e).state,fe(a,t,s),A(),Q()}function it(e,a){let t=ge(),[s,n]=a.split(":"),i=Object.entries(t.state.profile.blockers).filter(([,b])=>b.status!=="resolved").map(([b])=>b),l=t.state.now+10*6e4,c=ze(e,{channel:s,actor:n,now:l,openBlockers:i});t.custom+=1;let d={id:`${u.lead}-custom-${t.custom}`,t:l,channel:s,actor:n,text:e,x:c,custom:!0},r=new Set(t.state.alarms.map(b=>b.id)),p=t.state.now;t.state=pe(t.state,d).state,u.selected[u.lead]=d.id,fe(t,r,p),A(),Q()}function rt(e){return Object.values(k).find(a=>a.state.alarms.some(t=>t.id===e))}function lt(e){let a=rt(e);a&&(a.state={...a.state,alarms:qe(a.state.alarms,e,a.state.now)},A(),ie(a.state))}function ct(e){let a=rt(e);a&&(a.state={...a.state,alarms:Ye(a.state.alarms,e,a.state.now,60)},A(),ie(a.state))}function ve(){return Object.values(k).flatMap(e=>e.state.alarms.map(a=>({...a,state:P(a,e.state.now),now:e.state.now,leadName:e.state.profile.name})))}var dt=[["R","Readiness"],["F","Fit"],["E","Engagement"],["U","Urgency"]],le=W.filter(e=>e!=="exploring"),ut={applied:"Applied",offer:"Offer",offer_accepted:"Accept",deposit:"Deposit",cas:"CAS",visa_applied:"Visa",visa_granted:"Granted",booked:"Booked"},pt={escalated:"Escalated",overdue:"Overdue",due_soon:"Due soon",upcoming:"Upcoming"};function mt(e,a){if(e.lastWhatsAppInbound==null)return"No inbound yet";let t=e.lastWhatsAppInbound+F.serviceWindowHours*36e5;return a<t?`Open \xB7 ${U(t-a)} left`:"Closed \xB7 template needed"}function ft(e,a){return e.filter(t=>t.status==="open").sort((t,s)=>t.dueAt-s.dueAt)}function ht(e){let{profile:a,score:t,nba:s,send:n}=e,i=a.stageHistory.at(-1),l=le.indexOf(a.stage);return`<section class="result-hero" aria-label="Intent result for ${o(a.name)}">
+    <div class="result-hero__who">
+      <div class="prof__avatar" aria-hidden="true">${o(me(a.name))}</div>
+      <div>
+        <div class="result-hero__name">${o(a.name)} ${C(t.group)}</div>
+        <div class="prof__sub">${o(a.university??"University not known")}${a.course?` \xB7 ${o(a.course)}`:""}${a.intake?` \xB7 ${o(a.intake)}`:""}</div>
+        <div class="prof__sub">Owner ${o(a.owner)}${a.counsellor?` \xB7 Counsellor ${o(a.counsellor)}`:""}</div>
+      </div>
+    </div>
+
+    <div class="result-hero__score score--${o(t.group)}">
+      <div class="score__num">${t.total}<small>of 100</small></div>
+      <div class="result-hero__rule">${o(t.rule)}${t.blocked?" \xB7 held by blocker":""}</div>
+    </div>
+
+    <div class="result-hero__stage">
+      <div class="prof__label">Journey</div>
+      <div class="track track--hero">
+        ${le.map((c,d)=>`<div class="track__step ${d<l?"done":""} ${d===l?"now":""}"><span class="track__dot"></span>${ut[c]}</div>`).join("")}
+      </div>
+      <p class="small muted">${a.stage?`${o(M[a.stage])}${i?` \xB7 "${o(i.evidence)}"`:""}`:"Stage not known yet"}</p>
+    </div>
+
+    <div class="nba nba--${o(t.group)} result-hero__nba">
+      <div class="prof__label">Next best action</div>
+      <div class="nba__title">${o(s.title)}</div>
+      <div class="nba__detail">${o(s.detail)}</div>
+      ${n.mode!=="none"?`<div class="send-mode">${o(n.label)}${n.language?` \xB7 ${o(n.language)}`:""}</div>`:""}
+    </div>
+  </section>`}function gt(e,a=[]){let{profile:t,score:s,reasons:n,now:i}=e,l=Object.entries(t.blockers),c=ft(a,i),d=t.lastActivityFixed??t.activity.at(-1)?.t;return`<section class="result-grid" aria-label="Lead insights">
+    <div class="result-panel">
+      <div class="prof__label">Score dimensions</div>
+      <div class="bars">
+        ${dt.map(([r,p])=>`<div class="bar"><span>${p}</span><span class="bar__track"><span class="bar__fill" style="width:${s[r]}%"></span></span><span class="bar__val">${s[r]}</span></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="result-panel">
+      <div class="prof__label">Lead facts</div>
+      <dl class="facts">
+        <div><dt>Move-in</dt><dd>${o(G(ae(t)))} \xB7 ${s.daysToMoveIn}d</dd></div>
+        <div><dt>Budget \xB7 room</dt><dd>${o(K(t.budget))} \xB7 ${o(t.room??"\u2014")}</dd></div>
+        <div><dt>City \xB7 source</dt><dd>${o(t.city??"\u2014")} \xB7 ${o(t.source??"\u2014")}</dd></div>
+        <div><dt>Decision-maker</dt><dd>${o(t.decisionMaker)}${t.parentInChat?" (in chat)":""}</dd></div>
+        <div><dt>Language</dt><dd>${o(t.language)}</dd></div>
+        <div><dt>Reply window</dt><dd>${o(mt(t,i))}</dd></div>
+        <div><dt>Last active</dt><dd>${d?i-d<6e4?"Just now":`${o(U(i-d))} ago`:"\u2014"}</dd></div>
+      </dl>
+    </div>
+
+    <div class="result-panel">
+      <div class="prof__label">Blockers</div>
+      <div class="chips">${l.length?l.map(([r,p])=>`<span class="chip chip--${o(p.status)}">${o(w[r].label)} \xB7 ${o(p.status)}</span>`).join(""):'<span class="muted small">None found</span>'}</div>
+      <div class="prof__label prof__label--spaced">Buying signals</div>
+      <div class="chips">${t.buying.length?t.buying.map(r=>`<span class="chip">${o(R[r])}</span>`).join(""):'<span class="muted small">None yet</span>'}</div>
+      ${t.promises.length?`<div class="prof__label prof__label--spaced">Promises</div><div class="chips">${t.promises.map(r=>`<span class="chip">"${o(r.label)}" \xB7 ${o(y(r.dueAt,{withYear:!1}))}</span>`).join("")}</div>`:""}
+    </div>
+
+    <div class="result-panel">
+      <div class="prof__label">Why this score</div>
+      <ul class="reasons">${n.map(r=>`<li><span class="s ${r.sign==="+"?"s-plus":"s-minus"}">${r.sign==="+"?"+":"\u2212"}</span>${o(r.text)}</li>`).join("")||'<li class="muted">No signals yet</li>'}</ul>
+      ${c.length?`
+        <div class="prof__label prof__label--spaced">Open follow-ups</div>
+        <ul class="reasons">${c.map(r=>`<li><span class="s s-minus">!</span><span>${o(r.title)} \xB7 <b>${o(pt[P(r,i)]??"")}</b>, due ${o(y(r.dueAt,{withYear:!1}))}</span></li>`).join("")}</ul>
+      `:""}
+    </div>
+  </section>`}function vt(e,a=[]){let{profile:t,score:s,nba:n,send:i,reasons:l,now:c}=e,d=t.stageHistory.at(-1),r=le.indexOf(t.stage),p=Object.entries(t.blockers),b=ft(a,c),$=t.lastActivityFixed??t.activity.at(-1)?.t;return`
+  <article class="card prof" aria-label="Lead profile for ${o(t.name)}">
+    <header class="prof__head">
+      <div class="prof__avatar" aria-hidden="true">${o(me(t.name))}</div>
+      <div class="prof__who">
+        <div class="prof__name">${o(t.name)}</div>
+        <div class="prof__sub">${o(t.university??"University not known")}${t.course?` \xB7 ${o(t.course)}`:""}${t.intake?` \xB7 ${o(t.intake)}`:""}</div>
+        <div class="prof__sub">Owner ${o(t.owner)}${t.counsellor?` \xB7 Counsellor ${o(t.counsellor)}`:""}</div>
+      </div>
+    </header>
+
+    <section class="prof__sec score score--${o(s.group)}">
+      <div class="score__num">${s.total}<small>of 100</small></div>
+      <div class="score__body">
+        <div class="chips">${C(s.group)}${s.blocked?'<span class="pill g-High">Held by blocker</span>':""}</div>
+        <div class="bars">
+          ${dt.map(([g,x])=>`<div class="bar"><span>${x}</span><span class="bar__track"><span class="bar__fill" style="width:${s[g]}%"></span></span><span class="bar__val">${s[g]}</span></div>`).join("")}
+        </div>
+        <div class="rule">${o(s.rule)}</div>
+      </div>
+    </section>
+
+    <section class="prof__sec">
+      <div class="prof__label">Journey stage</div>
+      <div class="track">
+        ${le.map((g,x)=>`<div class="track__step ${x<r?"done":""} ${x===r?"now":""}"><span class="track__dot"></span>${ut[g]}</div>`).join("")}
+      </div>
+      <p class="small muted prof__stage-note">${t.stage?`${o(M[t.stage])}${d?` \xB7 "${o(d.evidence)}"`:""}`:"Stage not known yet"}</p>
+    </section>
+
+    <section class="prof__sec">
+      <dl class="facts">
+        <div><dt>Move-in</dt><dd>${o(G(ae(t)))} \xB7 ${s.daysToMoveIn}d</dd></div>
+        <div><dt>Budget \xB7 room</dt><dd>${o(K(t.budget))} \xB7 ${o(t.room??"\u2014")}</dd></div>
+        <div><dt>City \xB7 source</dt><dd>${o(t.city??"\u2014")} \xB7 ${o(t.source??"\u2014")}</dd></div>
+        <div><dt>Decision-maker</dt><dd>${o(t.decisionMaker)}${t.parentInChat?" (in chat)":""}</dd></div>
+        <div><dt>Language</dt><dd>${o(t.language)}</dd></div>
+        <div><dt>Reply window</dt><dd>${o(mt(t,c))}</dd></div>
+        <div><dt>Last active</dt><dd>${$?c-$<6e4?"Just now":`${o(U(c-$))} ago`:"\u2014"}</dd></div>
+      </dl>
+    </section>
+
+    <section class="prof__sec">
+      <div class="prof__label">Blockers</div>
+      <div class="chips">${p.length?p.map(([g,x])=>`<span class="chip chip--${o(x.status)}">${o(w[g].label)} \xB7 ${o(x.status)}</span>`).join(""):'<span class="muted small">None found</span>'}</div>
+      <div class="prof__label prof__label--spaced">Buying signals</div>
+      <div class="chips">${t.buying.length?t.buying.map(g=>`<span class="chip">${o(R[g])}</span>`).join(""):'<span class="muted small">None yet</span>'}</div>
+    </section>
+
+    <section class="prof__sec">
+      <div class="prof__label">Why this score</div>
+      <ul class="reasons">${l.map(g=>`<li><span class="s ${g.sign==="+"?"s-plus":"s-minus"}">${g.sign==="+"?"+":"\u2212"}</span>${o(g.text)}</li>`).join("")||'<li class="muted">No signals yet</li>'}</ul>
+    </section>
+
+    <section class="prof__sec prof__sec--nba">
+      <div class="nba nba--${o(s.group)}">
+        <div class="prof__label">Next best action</div>
+        <div class="nba__title">${o(n.title)}</div>
+        <div class="nba__detail">${o(n.detail)}</div>
+        ${i.mode!=="none"?`<div class="send-mode">${o(i.label)}${i.language?` \xB7 ${o(i.language)}`:""}</div>`:""}
+      </div>
+    </section>
+
+    ${b.length?`<section class="prof__sec">
+      <div class="prof__label">Open follow-ups</div>
+      <ul class="reasons">${b.map(g=>`<li><span class="s s-minus">!</span><span>${o(g.title)} \xB7 <b>${o(pt[P(g,c)]??"")}</b>, due ${o(y(g.dueAt,{withYear:!1}))}</span></li>`).join("")}</ul>
+    </section>`:""}
+  </article>`}var Kt={university:"University",course:"Course",city:"City",intake:"Intake",source:"Source",budget:"Budget",room:"Room",moveIn:"Move-in"};function Qt(){return Object.values(k).map(e=>{let{profile:a,score:t}=e.state;return`<button class="lead-tab ${e.scenario.id===u.lead?"is-active":""}" data-action="lead" data-id="${o(e.scenario.id)}" aria-pressed="${e.scenario.id===u.lead}">
+      <span class="lead-tab__top"><span>${o(e.scenario.seed.name)}</span>${C(t.group,String(t.total))}</span>
+      <span class="lead-tab__persona">${o(e.scenario.persona)} \xB7 ${e.idx}/${e.scenario.events.length} signals</span>
+    </button>`}).join("")}function Jt(e){return`<div class="controls">
+    <button class="btn btn--primary" data-action="next" ${re()?"":"disabled"}>Next signal</button>
+    <button class="btn" data-action="playall" ${re()?"":"disabled"}>Play all</button>
+    <button class="btn" data-action="reset">Reset</button>
+    <div class="clock">
+      <span class="clock__now">${o(y(e.state.now))} IST</span>
+      <button class="btn btn--sm" data-action="adv" data-ms="3600000">+1 h</button>
+      <button class="btn btn--sm" data-action="adv" data-ms="86400000">+1 day</button>
+      <button class="btn btn--sm" data-action="adv" data-ms="259200000">+3 days</button>
+    </div>
+  </div>`}function Xt(e){let a=e.state.history.slice().reverse(),t=e.scenario.events[e.idx],s=u.selected[u.lead];return`<section class="work-block" aria-labelledby="signals-title">
+    <div class="work-block__head">
+      <h2 id="signals-title" class="work-block__title">Signals</h2>
+      <span class="small muted">${a.length} received</span>
+    </div>
+    <ol class="stream">
+      ${t?`<li class="ev ev--next"><div class="ev__meta"><span>Next \xB7 ${ne(t.channel)} ${o(oe(t.actor))}</span><span>${o(y(t.t,{withYear:!1}))}</span></div><div class="ev__text">${o(t.text)}</div></li>`:""}
+      ${a.map(({event:n,result:i})=>`<li class="ev ${n.id===s?"is-active":""}" data-action="select-ev" data-id="${o(n.id)}" tabindex="0">
+        <div class="ev__meta"><span>${ne(n.channel)} ${o(oe(n.actor))}</span><span>${o(y(n.t,{withYear:!1}))}</span></div>
+        <div class="ev__text">${o(n.text)}</div>
+        <div class="ev__meta"><span>${C(i.after.group,String(i.after.total))}</span><span>${i.after.total-i.before.total>=0?"+":""}${i.after.total-i.before.total}</span></div>
+      </li>`).join("")||'<li class="empty">No signals yet. Press Next signal.</li>'}
+    </ol>
+    <form class="try" data-action="try">
+      <label class="small" for="try-text"><b>Try a message</b></label>
+      <textarea id="try-text" name="text" placeholder="e.g. Papa se baat karke kal batata hoon. Visa reject hua toh refund milega?" required></textarea>
+      <div class="try__row">
+        <select id="try-source" name="source" aria-label="Who sent it">
+          <option value="whatsapp:student">WhatsApp \xB7 student</option>
+          <option value="whatsapp:parent">WhatsApp \xB7 parent</option>
+          <option value="call:student">Call \xB7 student</option>
+        </select>
+        <button class="btn btn--primary" type="submit">Analyse</button>
+      </div>
+    </form>
+  </section>`}function Zt(e){let a=[],t=n=>e.evidence?.[n]?`<span class="ev-quote">"${o(e.evidence[n])}"</span>`:"";e.stage&&a.push(["Stage",`${o(M[e.stage])} <span class="conf">${Math.round((e.confidence??.7)*100)}%</span>${t("stage")}`]);for(let[n,i]of Object.entries(e.facts??{})){let l=n==="budget"?K(i):n==="moveIn"?G(i):i;a.push([Kt[n]??n,`${o(l)}${t(n)}`])}e.blockers?.length&&a.push(["Blockers",e.blockers.map(n=>`<span class="chip chip--open">${o(w[n].label)}</span>${t(n)}`).join(" ")]),e.answer?.length&&a.push(["Answered",e.answer.map(n=>`<span class="chip chip--answered">${o(w[n].label)}</span>`).join(" ")]),e.resolve?.length&&a.push(["Resolved",e.resolve.map(n=>`<span class="chip chip--resolved">${o(w[n].label)}</span>`).join(" ")]),e.buying?.length&&a.push(["Buying signals",e.buying.map(n=>`<span class="chip">${o(R[n])}</span>`).join(" ")]),e.decisionMaker&&a.push(["Decision-maker",o(e.decisionMaker)]),e.parentInChat&&a.push(["Parent","Added to the chat"]),e.language&&a.push(["Language",o(e.language)]),e.promise&&a.push(["Promise",`"${o(e.promise.label)}" \xB7 ${o(y(e.promise.dueAt,{withYear:!1}))}`]);let s=e.weight??(e.activity?J[e.activity]:0);return s&&a.push(["Engagement",`+${s} activity`]),e.play&&a.push(["Stage message","Sent"]),e.optOut&&a.push(["Opt-out","Student asked to stop"]),a}function ea(e){let a=e.state.history.find(c=>c.event.id===u.selected[u.lead])??e.state.history.at(-1);if(!a)return`<section class="work-block" aria-labelledby="ai-title">
+      <div class="work-block__head"><h2 id="ai-title" class="work-block__title">AI understanding</h2></div>
+      <p class="empty">Play a signal to see what the AI reads from it.</p>
+    </section>`;let{event:t,result:s}=a,n=t.x??{},i=Zt(n),l=s.automations??[];return`<section class="work-block" aria-labelledby="ai-title">
+    <div class="work-block__head">
+      <h2 id="ai-title" class="work-block__title">AI understanding</h2>
+      <span>${ne(t.channel)} <span class="small muted">${o(oe(t.actor))}</span></span>
+    </div>
+    <div class="quote">${o(t.text)}</div>
+    ${i.length?`<table class="kv"><tbody>${i.map(([c,d])=>`<tr><th scope="row">${o(c)}</th><td>${d}</td></tr>`).join("")}</tbody></table>`:'<p class="warn understand-warn">No new facts found \u2014 sent for advisor review.</p>'}
+    <div class="delta">
+      <span class="delta__num">${s.before.total} \u2192 ${s.after.total}</span>
+      ${C(s.before.group)} <span aria-hidden="true">\u2192</span> ${C(s.after.group)}
+      ${s.after.blocked?'<span class="pill g-High">Held by blocker</span>':""}
+    </div>
+    <div class="auto-block">
+      <div class="prof__label">What ran</div>
+      ${l.length?`<ul class="auto">${l.map(c=>`<li class="k-${o(c.kind)}">${o(c.text)}</li>`).join("")}</ul>`:'<p class="muted small">No automations on this signal.</p>'}
+    </div>
+  </section>`}function bt(){let e=k[u.lead],a=V(e.state);return`
+    <header class="page-header">
+      <div>
+        <h1>Live intent</h1>
+        <p class="page-header__desc">Step through signals and watch intent, blockers and next actions update together.</p>
+      </div>
+    </header>
+
+    <section class="band" aria-label="Choose a student">
+      <div class="lead-tabs">${Qt()}</div>
+      ${Jt(e)}
+    </section>
+
+    ${ht(a)}
+
+    <section class="work-row" aria-label="Signal analysis">
+      ${Xt(e)}
+      ${ea(e)}
+    </section>
+
+    ${gt(a,e.state.alarms)}`}var ta={hot:"Hot lead",competitor:"Competitor",blocker:"Blocker",promise:"Promise",stage:"Stage message",cooling:"Cooling"},aa=[["escalated","Escalated to team lead"],["overdue","Overdue"],["due_soon","Due within the hour"],["upcoming","Upcoming"],["done","Done"],["closed","Closed automatically"]],sa=[["active","Open"],["urgent","Overdue and escalated"],["closed","Closed"],["all","All"]],na={active:e=>["escalated","overdue","due_soon","upcoming"].includes(e),urgent:e=>["escalated","overdue"].includes(e),closed:e=>["done","closed"].includes(e),all:()=>!0};function oa(e){switch(e.state){case"escalated":return`Escalated ${U(e.now-e.escalateAt)} ago \xB7 was due ${y(e.dueAt,{withYear:!1})}`;case"overdue":return`Overdue by ${U(e.now-e.dueAt)} \xB7 escalates ${y(e.escalateAt,{withYear:!1})}`;case"due_soon":case"upcoming":return`Due in ${U(e.dueAt-e.now)} \xB7 ${y(e.dueAt,{withYear:!1})}`;default:return`${e.closedNote??"Closed"} \xB7 ${y(e.closedAt,{withYear:!1})}`}}function yt(){return ve().filter(e=>["escalated","overdue","due_soon"].includes(e.state)).length}function kt(){let e=ve().filter(s=>na[u.alertFilter](s.state)),a=s=>e.filter(n=>n.state===s).sort((n,i)=>n.dueAt-i.dueAt),t=aa.map(([s,n])=>{let i=a(s);return i.length?`<h2 class="al-group">${o(n)} \xB7 ${i.length}</h2>
+      ${i.map(l=>`<article class="card al st-${o(l.state)}">
+        <span class="al__rail" aria-hidden="true"></span>
+        <div>
+          <div class="al__title">${o(l.title)}</div>
+          <div class="small">${o(l.detail)}</div>
+          <div class="al__meta"><span class="al__state">${o(ta[l.type]??l.type)}</span><span>${o(oa(l))}</span><span>Owner ${o(l.owner)}</span></div>
+        </div>
+        <div class="al__actions">
+          ${l.status==="open"?`<button class="btn btn--sm btn--primary" data-action="al-done" data-id="${o(l.id)}">Done</button>
+          <button class="btn btn--sm" data-action="al-snooze" data-id="${o(l.id)}">Snooze 1 h</button>`:""}
+          <button class="btn btn--sm" data-action="open-lead" data-id="${o(l.leadId)}">Open lead</button>
+        </div>
+      </article>`).join("")}`:""}).join("");return`<header class="page-header">
+      <div>
+        <h1>Alerts and follow-ups</h1>
+        <p class="page-header__desc">Hot leads in 5 minutes, competitors in 30, blockers in 4 hours. Missed deadlines escalate to the team lead.</p>
+      </div>
+      <div class="page-header__actions">
+        <div class="filters" role="group" aria-label="Filter alerts">${sa.map(([s,n])=>`<button class="${u.alertFilter===s?"is-active":""}" data-action="al-filter" data-f="${s}">${o(n)}</button>`).join("")}</div>
+      </div>
+    </header>
+    ${t||'<div class="card empty">Nothing here. Play signals or fast-forward the clock on the Live intent tab.</div>'}`}var be=f("2027-06-10T19:15"),S=e=>be-e,E=(e,a,t,s,n)=>({id:e,name:a,owner:t,phone:null,counsellor:null,createdAt:S(s),profile:{...n,stageHistory:[],activity:[]}}),$t=[E("lead-kabir","Kabir Rao","Rahul",40*864e5,{university:"Imperial College London",course:"MSc Artificial Intelligence",city:"London",intake:"Sep 2027",source:"Counsellor referral",stage:"cas",budget:290,room:"Studio",moveIn:"2027-09-10",buying:["link","terms"],engagementFixed:75,lastActivityFixed:S(2*36e5)}),E("lead-dev","Dev Patel","Neha",70*864e5,{university:"University of Glasgow",course:"MSc Finance",city:"Glasgow",intake:"Sep 2027",source:"Website enquiry form",stage:"visa_applied",budget:190,room:"En-suite",moveIn:"2027-09-05",buying:["payment"],engagementFixed:60,lastActivityFixed:S(5*36e5)}),E("lead-zoya","Zoya Khan","Rahul",55*864e5,{university:"University of Birmingham",course:"MSc Marketing",city:"Birmingham",intake:"Sep 2027",source:"Counsellor referral",stage:"deposit",budget:170,room:"Studio",decisionMaker:"Parent",blockers:{parent:{status:"open",since:S(20*36e5),updated:S(20*36e5)}},engagementFixed:55,lastActivityFixed:S(20*36e5)}),E("lead-aditya","Aditya Singh","Neha",90*864e5,{university:"King's College London",course:"LLM",city:"London",intake:"Sep 2027",source:"Instagram Click-to-WhatsApp ad",stage:"visa_granted",budget:260,room:"Studio",engagementFixed:8,lastActivityFixed:S(8*864e5)}),E("lead-rohan","Rohan Verma","Rahul",30*864e5,{university:"University of Leeds",course:"MSc Engineering",city:"Leeds",intake:"Sep 2027",source:"Website enquiry form",stage:"offer_accepted",budget:135,room:"Shared flat",blockers:{budget:{status:"open",since:S(2*864e5),updated:S(2*864e5)}},engagementFixed:45,lastActivityFixed:S(28*36e5)}),E("lead-ananya","Ananya Gupta","Neha",12*864e5,{university:"King's College London",course:"MSc Psychology",city:"London",intake:"Sep 2027",source:"Counsellor referral",stage:"offer",budget:250,room:"Studio",engagementFixed:35,lastActivityFixed:S(30*36e5)}),E("lead-priya","Priya Menon","Rahul",6*864e5,{university:"UCL",course:"MSc Economics",city:"London",intake:"Sep 2027",source:"Website enquiry form",stage:"applied",budget:280,room:"Studio",engagementFixed:25,lastActivityFixed:S(3*864e5)}),E("lead-ishaan","Ishaan Kapoor","Neha",3*864e5,{university:"University of Warwick",course:"MSc Business Analytics",city:"Coventry",intake:"Sep 2027",source:"Instagram Click-to-WhatsApp ad",stage:"exploring",engagementFixed:15,lastActivityFixed:S(2*864e5)}),E("lead-meera","Meera Nair","Rahul",20*864e5,{university:"Aberystwyth University",course:"MSc Environmental Science",city:"Aberystwyth",intake:"Sep 2027",source:"Website enquiry form",stage:"offer",budget:130,room:"Shared flat",engagementFixed:30,lastActivityFixed:S(4*864e5)}),E("lead-tanvi","Tanvi Joshi","Neha",45*864e5,{university:"University of Edinburgh",course:"MSc Data Science",city:"Edinburgh",intake:"Sep 2027",source:"Counsellor referral",stage:"offer",budget:210,room:"Studio",optedOut:!0,engagementFixed:0,lastActivityFixed:S(15*864e5)}),E("lead-nikhil","Nikhil Bansal","Rahul",120*864e5,{university:"University of Leeds",course:"MSc Finance",city:"Leeds",intake:"Sep 2027",source:"Website enquiry form",stage:"offer",budget:160,room:"Studio",engagementFixed:0,lastActivityFixed:S(40*864e5)})];var wt=$t.map(e=>se(e,be));function ia(){let e=Object.values(k).map(t=>({profile:t.state.profile,score:t.state.score,state:t.state,live:!0})),a=wt.map(t=>({profile:t.profile,score:t.score,state:t,live:!1}));return Ke([...e,...a],u.queueMode)}function ra(e){return k[e]?.state??wt.find(a=>a.profile.id===e)??null}function _t(){let e=ia(),a=e.reduce((t,s)=>({...t,[s.score.group]:(t[s.score.group]??0)+1}),{});return`<header class="page-header">
+      <div>
+        <h1>Advisor queue</h1>
+        <p class="page-header__desc">${["High","Medium","Potential","Low"].map(t=>`${a[t]??0} ${t}`).join(" \xB7 ")}.</p>
+      </div>
+      <div class="page-header__actions">
+        <div class="seg" role="group" aria-label="Sort queue">
+          <button class="${u.queueMode==="intent"?"is-active":""}" data-action="q-mode" data-mode="intent">Intent priority</button>
+          <button class="${u.queueMode==="arrival"?"is-active":""}" data-action="q-mode" data-mode="arrival">Arrival order (today)</button>
+        </div>
+      </div>
+    </header>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table class="q">
+          <thead><tr><th>#</th><th>Student</th><th>University \xB7 city</th><th>Stage</th><th>Intent</th><th>Why</th><th>Next best action</th></tr></thead>
+          <tbody>
+          ${e.map(t=>{let s=V(t.state),n=s.reasons.slice(0,2).map(i=>`${i.sign==="+"?"+":"\u2212"} ${i.text}`).join("<br>");return`<tr data-action="q-open" data-id="${o(t.profile.id)}" tabindex="0">
+              <td data-l="#">${t.rank}</td>
+              <td data-l="Student"><span class="who">${o(t.profile.name)}</span><div class="small muted">Owner ${o(t.profile.owner)}</div></td>
+              <td data-l="University">${o(t.profile.university??"\u2014")}<div class="small muted">${o(t.profile.city??"\u2014")}</div></td>
+              <td data-l="Stage">${o(M[t.profile.stage]??"\u2014")}</td>
+              <td data-l="Intent">${C(t.score.group,String(t.score.total))}${t.score.blocked?'<div class="small warn">held by blocker</div>':""}</td>
+              <td data-l="Why" class="small">${n}</td>
+              <td data-l="Next action" class="small">${o(s.nba.title)}</td>
+            </tr>`}).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    ${u.drawer?la(u.drawer):""}`}function la(e){let a=ra(e);return a?`<div class="drawer" data-action="drawer-close"><div class="drawer__panel" data-stop>
+    <button class="btn btn--sm drawer__close" data-action="drawer-close">Close</button>
+    ${vt(V(a),a.alarms)}
+  </div></div>`:""}var ca=[["Capture","WhatsApp, website, call transcripts and CRM changes arrive as events."],["Match","One profile per student \u2014 duplicates dropped by message ID."],["Understand","AI pulls stage, facts, blockers, buying signals and promises with confidence."],["Score","Readiness, Fit, Engagement, Urgency. Open blockers hold High at Medium."],["Decide","Next best action, hot-lead alerts, follow-up alarms and escalation."],["Act","Advisor alerted, counsellor updated, CRM tags and tasks written back."]],L=e=>e>=60?`${e/60} h`:`${e} min`;function da(){return`<table class="rules"><thead><tr><th>Trigger</th><th>Condition</th><th>Automated action</th><th>Deadline</th></tr></thead><tbody>
+    ${[["Lead enters High","No open blocker","Alert owner, request call, CRM priority, notify counsellor",`${L(v.hot.dueMin)} \xB7 escalate ${L(v.hot.escMin)}`],["Competitor price mentioned","Any stage","Price-match check drafted for the advisor",`${L(v.competitor.dueMin)} \xB7 escalate ${L(v.competitor.escMin)}`],["Blocker found","Visa fear, parent, hall or budget","Matching reply drafted for the advisor",`${L(v.blocker.dueMin)} \xB7 escalate ${L(v.blocker.escMin)}`],["Promise in conversation",'"kal batata hoon", "next week"',"Follow-up set for the time the student gave",`At promised time \xB7 escalate +${L(v.promise.escAfterDueMin)}`],["Stage advances","Offer, deposit, CAS, visa applied","Stage message queued for send check",`${L(v.stage.dueMin)} \xB7 escalate ${L(v.stage.escMin)}`],["Intent cooling",`High or Medium, no activity ${v.cooling.afterHours} h`,"Re-engage inside the reply window",`${L(v.cooling.dueMin)} \xB7 escalate ${L(v.cooling.escMin)}`]].map(a=>`<tr>${a.map((t,s)=>`<td>${s===0?`<b>${o(t)}</b>`:o(t)}</td>`).join("")}</tr>`).join("")}
+  </tbody></table>`}function xt(){return`<header class="page-header">
+      <div>
+        <h1>How the automation works</h1>
+        <p class="page-header__desc">From inbound signal to advisor action \u2014 capture, understand, score, decide and act.</p>
+      </div>
+    </header>
+    <div class="flow">${ca.map(([e,a],t)=>`<div class="flow__st ${t===3?"is-key":""}"><div class="flow__n">${t+1}</div><div class="flow__t">${o(e)}</div><div class="flow__d">${o(a)}</div></div>`).join("")}</div>
+    <div class="card">
+      <div class="card__head"><h2 class="card__title">Alert and follow-up rules</h2></div>
+      <div class="card__body tbl-wrap">${da()}</div>
+    </div>`}var At={live:bt,alerts:kt,queue:_t,automation:xt},I=document.getElementById("app"),St=0;function ye(e="enter"){I.innerHTML=At[u.tab](),document.body.classList.remove("is-live"),document.querySelectorAll(".nav a[data-tab]").forEach(s=>s.classList.toggle("is-active",s.dataset.tab===u.tab));let a=yt(),t=document.getElementById("alert-count");t.hidden=a===0,t.textContent=String(a),I.classList.remove("view-enter","view-soft"),e!=="none"&&(I.offsetWidth,I.classList.add(e==="soft"?"view-soft":"view-enter"))}function ke(){let e=I.dataset.tab!==u.tab;if(I.dataset.tab=u.tab,!I.dataset.ready){ye("enter"),I.dataset.ready="1";return}if(e){window.clearTimeout(St),I.classList.add("view-leave"),St=window.setTimeout(()=>{I.classList.remove("view-leave"),ye("enter")},140);return}ye("soft")}function Mt(){let e=location.hash.slice(1);u.tab=At[e]?e:"live",u.drawer=null,ke()}var It={lead:e=>{u.lead=e.dataset.id,A()},next:at,playall:st,reset:nt,adv:e=>ot(Number(e.dataset.ms)),"select-ev":e=>{u.selected[u.lead]=e.dataset.id,A()},"al-done":e=>lt(e.dataset.id),"al-snooze":e=>ct(e.dataset.id),"al-filter":e=>{u.alertFilter=e.dataset.f,A()},"open-lead":e=>{k[e.dataset.id]?(u.lead=e.dataset.id,location.hash="#live"):(u.drawer=e.dataset.id,location.hash="#queue",ke())},"q-mode":e=>{u.queueMode=e.dataset.mode,A()},"q-open":e=>{if(k[e.dataset.id]){u.lead=e.dataset.id,location.hash="#live";return}u.drawer=e.dataset.id,A()},"drawer-close":()=>{u.drawer=null,A()},copy:async e=>{let a=document.getElementById(e.dataset.target)?.textContent??"";try{await navigator.clipboard.writeText(a),H({title:"Copied"})}catch{H({title:"Copy failed",detail:"Select the text and copy it manually."})}}};I.addEventListener("click",e=>{let a=e.target.closest("[data-action]");if(!a||a.tagName==="FORM"||a.classList.contains("drawer")&&e.target!==a)return;let t=It[a.dataset.action];t&&t(a)});I.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;let a=e.target.closest('[data-action="select-ev"], [data-action="q-open"]');a&&(e.preventDefault(),It[a.dataset.action](a))});I.addEventListener("submit",e=>{let a=e.target.closest('form[data-action="try"]');if(!a)return;e.preventDefault();let t=a.elements.text.value.trim();t&&it(t,a.elements.source.value)});document.addEventListener("keydown",e=>{e.key==="Escape"&&u.drawer&&(u.drawer=null,A())});Ze(ke);window.addEventListener("hashchange",Mt);tt().then(Mt);})();
+
+</script>
+</body>
+</html>

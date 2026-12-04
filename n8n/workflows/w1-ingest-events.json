@@ -1,0 +1,160 @@
+{
+  "name": "Stage Signal \u00b7 W1 Ingest WhatsApp, web, call and CRM events",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "stage-signal-events",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Events webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "50abadf7-7433-470f-bf24-6ab603334c7c",
+      "id": "35da6503-a05e-413f-a8c9-2a2b82c6c2c3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STAGE_SIGNAL_URL }}/webhooks/events",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.STAGE_SIGNAL_API_KEY }}"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "name": "Send to Stage Signal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "4f102946-7cf5-4ffa-9f4f-4527ffbfdede"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.group }}",
+              "rightValue": "High",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Became High?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "79c03f65-1550-4782-a721-1d4e0deb25e8"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($('Send to Stage Signal').all().map(i => i.json)) }}",
+        "options": {}
+      },
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        80
+      ],
+      "id": "345f7918-2bac-4ba9-b2e3-23ab72742a49"
+    },
+    {
+      "parameters": {},
+      "name": "Hot lead: extra channel (Slack/email) placeholder",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        780,
+        -100
+      ],
+      "id": "8a0a4903-9b5c-43c0-a63c-02519ac6c608"
+    }
+  ],
+  "connections": {
+    "Events webhook": {
+      "main": [
+        [
+          {
+            "node": "Send to Stage Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to Stage Signal": {
+      "main": [
+        [
+          {
+            "node": "Became High?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Became High?": {
+      "main": [
+        [
+          {
+            "node": "Hot lead: extra channel (Slack/email) placeholder",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Stage Signal \u00b7 CRM write-back mapper",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "stage-signal-crm",
+        "options": {}
+      },
+      "name": "Write-back webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "a9f7fef6-44c1-4a01-933a-c5cb1d09869b",
+      "id": "8d5a2255-b544-4dbf-988d-f96e8f39d975"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_API_URL }}/leads/{{ $json.body.lead_id }}",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{ $env.CRM_API_KEY }}"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ custom_fields: { intent_group: $json.body.intent_group, intent_score: $json.body.intent_score, journey_stage: $json.body.journey_stage, open_blockers: ($json.body.open_blockers || []).join(', '), next_best_action: $json.body.next_best_action, follow_up_due: $json.body.follow_up_due } }) }}"
+      },
+      "name": "Update CRM lead (map fields here)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "cd55742e-d480-4246-85a0-b7255fb580fb"
+    }
+  ],
+  "connections": {
+    "Write-back webhook": {
+      "main": [
+        [
+          {
+            "node": "Update CRM lead (map fields here)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

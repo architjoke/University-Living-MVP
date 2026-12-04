@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#403b9b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Stage Signal · University Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#live" aria-label="Stage Signal home">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand__text">
+          <span class="brand__name">Stage Signal</span>
+          <span class="brand__tag">University Living</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Views">
+        <a href="#live" data-tab="live">Live intent</a>
+        <a href="#alerts" data-tab="alerts">Alerts <b class="badge" id="alert-count" hidden>0</b></a>
+        <a href="#queue" data-tab="queue">Advisor queue</a>
+        <a href="#automation" data-tab="automation">Automation</a>
+      </nav>
+
+      <div class="advisor" title="Signed in as Neha, advisor">
+        <span class="avatar">N</span>
+        <span class="advisor__meta">
+          <span class="advisor__name">Neha</span>
+          <span class="advisor__role">Advisor</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app" aria-live="polite">
+    <p class="loading">Loading the intent engine…</p>
+  </main>
+
+  <footer class="foot">Stage Signal · University Living</footer>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

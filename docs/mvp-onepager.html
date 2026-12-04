@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stage Signal · MVP One-Pager</title>
+  <style>
+    @page { size: A4; margin: 11mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font: 9.75pt/1.4 "Segoe UI", system-ui, sans-serif;
+      color: #1a1a2e;
+      width: 188mm;
+      min-height: 275mm;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    header { margin-bottom: 8px; }
+    h1 {
+      margin: 0 0 2px;
+      font-size: 17pt;
+      letter-spacing: -0.02em;
+      color: #282463;
+      line-height: 1.15;
+    }
+    .tag {
+      margin: 0;
+      font-size: 8.75pt;
+      color: #6f6d7b;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #403b9b;
+      border-bottom: 1.5px solid #ddd9ea;
+      padding-bottom: 3px;
+    }
+    section { margin-top: 11px; }
+    p { margin: 0 0 4px; }
+    ul { margin: 0; padding-left: 1.15em; }
+    li { margin: 0 0 3px; }
+    .note {
+      background: #f3f2fb;
+      border-left: 3px solid #403b9b;
+      padding: 7px 10px;
+      margin: 7px 0 0;
+      font-size: 8.75pt;
+      border-radius: 0 4px 4px 0;
+    }
+    .arch {
+      border: 1px solid #ddd9ea;
+      border-radius: 8px;
+      padding: 10px 8px 8px;
+      background: #fafafa;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    .flow div {
+      border: 1px solid #ddd9ea;
+      border-radius: 5px;
+      padding: 8px 5px;
+      background: #fff;
+      text-align: center;
+      font-size: 7.75pt;
+      line-height: 1.3;
+      min-height: 48px;
+    }
+    .flow b {
+      display: block;
+      color: #282463;
+      font-size: 8.5pt;
+      margin-bottom: 2px;
+    }
+    .flow .key {
+      background: #f3f2fb;
+      border-color: #b8b3e0;
+    }
+    .crit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 9pt;
+    }
+    .crit li {
+      margin: 0;
+      padding: 6px 8px;
+      background: #fff;
+      border: 1px solid #eceaf2;
+      border-radius: 5px;
+    }
+    .crit li::before {
+      content: "▸ ";
+      color: #403b9b;
+      font-weight: 700;
+    }
+    .console {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .console article {
+      border: 1px solid #ddd9ea;
+      border-radius: 6px;
+      padding: 9px 10px;
+      background: #fff;
+      min-height: 58px;
+    }
+    .console strong {
+      display: block;
+      color: #282463;
+      font-size: 9.25pt;
+      margin-bottom: 3px;
+    }
+    .console span {
+      font-size: 8pt;
+      color: #6f6d7b;
+      line-height: 1.35;
+    }
+    .run {
+      margin-top: 8px;
+      font-size: 8.25pt;
+      color: #6f6d7b;
+      text-align: center;
+    }
+    .run code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 8pt;
+      background: #f3f2fb;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #403b9b;
+    }
+    .spacer { flex: 1; min-height: 8px; }
+    footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #eceaf2;
+      font-size: 7.5pt;
+      color: #8a8796;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stage Signal</h1>
+    <p class="tag">University Living · Lead-intent MVP · Concept demo (fictional data)</p>
+  </header>
+
+  <section>
+    <h2>What it is</h2>
+    <p>Aggregates student signals (WhatsApp, web/app, calls, CRM) into one profile. Scores intent <b>High / Medium / Potential / Low</b>, drafts the next action, and raises alerts + follow-ups for advisors.</p>
+    <p class="note"><b>AI status:</b> Rule-based extractor for now (no LLM API key). Same pipeline works with Claude later; rules remain the offline fallback.</p>
+  </section>
+
+  <section>
+    <h2>Architecture</h2>
+    <div class="arch">
+      <svg viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" aria-label="Architecture diagram">
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#403b9b"/></marker>
+        </defs>
+        <rect x="8" y="18" width="118" height="132" rx="6" fill="#fff" stroke="#ddd9ea"/>
+        <text x="67" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#282463">Sources</text>
+        <text x="67" y="58" text-anchor="middle" font-size="9" fill="#1a1a2e">WhatsApp</text>
+        <text x="67" y="76" text-anchor="middle" font-size="9" fill="#1a1a2e">Web / app</text>
+        <text x="67" y="94" text-anchor="middle" font-size="9" fill="#1a1a2e">Call notes</text>
+        <text x="67" y="112" text-anchor="middle" font-size="9" fill="#1a1a2e">CRM events</text>
+        <text x="67" y="136" text-anchor="middle" font-size="8" fill="#6f6d7b">webhooks in</text>
+
+        <line x1="126" y1="84" x2="158" y2="84" stroke="#403b9b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="160" y="18" width="360" height="132" rx="6" fill="#f3f2fb" stroke="#403b9b"/>
+        <text x="340" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#282463">Stage Signal engine (pure JS)</text>
+        <rect x="176" y="48" width="72" height="36" rx="4" fill="#fff" stroke="#c8c4e8"/>
+        <text x="212" y="70" text-anchor="middle" font-size="8" fill="#1a1a2e">Ingest</text>
+        <rect x="256" y="48" width="72" height="36" rx="4" fill="#fff" stroke="#c8c4e8"/>
+        <text x="292" y="64" text-anchor="middle" font-size="8" fill="#1a1a2e">Understand</text>
+        <text x="292" y="76" text-anchor="middle" font-size="7" fill="#6f6d7b">rules / LLM</text>
+        <rect x="336" y="48" width="72" height="36" rx="4" fill="#fff" stroke="#c8c4e8"/>
+        <text x="372" y="70" text-anchor="middle" font-size="8" fill="#1a1a2e">Merge</text>
+        <rect x="416" y="48" width="84" height="36" rx="4" fill="#fff" stroke="#403b9b"/>
+        <text x="458" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#403b9b">Score</text>
+        <text x="458" y="76" text-anchor="middle" font-size="7" fill="#6f6d7b">R·F·E·U</text>
+        <rect x="220" y="98" width="100" height="36" rx="4" fill="#fff" stroke="#c8c4e8"/>
+        <text x="270" y="120" text-anchor="middle" font-size="8" fill="#1a1a2e">Decide + alarms</text>
+        <rect x="340" y="98" width="120" height="36" rx="4" fill="#fff" stroke="#c8c4e8"/>
+        <text x="400" y="120" text-anchor="middle" font-size="8" fill="#1a1a2e">Act (dry-run OK)</text>
+
+        <line x1="520" y1="84" x2="552" y2="84" stroke="#403b9b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="554" y="18" width="158" height="132" rx="6" fill="#fff" stroke="#ddd9ea"/>
+        <text x="633" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#282463">Outputs</text>
+        <text x="633" y="58" text-anchor="middle" font-size="9" fill="#1a1a2e">Advisor console</text>
+        <text x="633" y="76" text-anchor="middle" font-size="9" fill="#1a1a2e">Hot alerts</text>
+        <text x="633" y="94" text-anchor="middle" font-size="9" fill="#1a1a2e">Follow-ups</text>
+        <text x="633" y="112" text-anchor="middle" font-size="9" fill="#1a1a2e">CRM write-back</text>
+        <text x="633" y="136" text-anchor="middle" font-size="8" fill="#6f6d7b">tags / tasks</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>Workflow</h2>
+    <div class="flow">
+      <div><b>1 Capture</b>Signals in</div>
+      <div><b>2 Match</b>One profile</div>
+      <div><b>3 Understand</b>Stage · blockers</div>
+      <div class="key"><b>4 Score</b>Intent group</div>
+      <div><b>5 Decide</b>NBA · alarms</div>
+      <div><b>6 Act</b>Alert · CRM</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Critical points</h2>
+    <ul class="crit">
+      <li>Multi-channel → one lead profile</li>
+      <li>Explainable R / F / E / U score</li>
+      <li>Open blocker holds High → Medium</li>
+      <li>Hot alert + SLA escalation</li>
+      <li>Promise / stage follow-ups</li>
+      <li>Demo mode: no live WA / CRM keys</li>
+      <li>Same pure engine in UI + server</li>
+      <li>LLM-ready pipeline; rules today</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Console</h2>
+    <div class="console">
+      <article><strong>Live intent</strong><span>Signals → score → next best action</span></article>
+      <article><strong>Alerts</strong><span>Deadlines · Done / Snooze</span></article>
+      <article><strong>Advisor queue</strong><span>Intent vs arrival ranking</span></article>
+      <article><strong>Automation</strong><span>Capture → Act rules map</span></article>
+    </div>
+    <p class="run">Run <code>npm start</code> · Tests <code>npm test</code> (17 pass)</p>
+  </section>
+
+  <div class="spacer" aria-hidden="true"></div>
+  <footer>Stage Signal MVP · University Living Product Intern assignment · Not an official UL product</footer>
+</body>
+</html>
